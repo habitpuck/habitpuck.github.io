@@ -50,7 +50,8 @@ a { color: inherit; font-weight: 700; text-underline-offset: 0.25em; text-decora
 <body>
 <main>
   <h1>Go where the puck is.</h1>
-  <p><strong>HabitPuck</strong> is a small round habit tracker for your home. Drink water, read a page, call a friend: do it, tap it, done. Your phone stays where it is.</p>
+  <p><strong>HabitPuck</strong> is a small round habit tracker for your home. Put it where the habit happens: by the kettle, next to your book, at the door.</p>
+  <p>One puck. One job. Missed a day? New day, new face-off.</p>
   <p>Coming in 2027. <a href="https://github.com/habitpuck">Follow along on GitHub</a></p>
 </main>
 <button class="puck" type="button">
@@ -77,8 +78,8 @@ a { color: inherit; font-weight: 700; text-underline-offset: 0.25em; text-decora
     label.textContent = text;
   };
   puck.addEventListener('click', () => {
-    done = done === habits.length ? 2 : done + 1;
-    show(done === 2 ? 'See you in 2027' : habits[done - 1][0]);
+    done = done === habits.length ? 0 : done + 1;
+    show(done ? habits[done - 1][0] : 'New day');
   });
   show('See you in 2027');
 </script>
