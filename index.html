@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HabitPuck, coming in 2027</title>
+<meta name="description" content="A small round habit tracker for your home. Coming in 2027.">
+<meta name="theme-color" content="#FFC21A">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+@font-face { font-family: Unbounded; font-weight: 700; src: url("fonts/unbounded.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400; src: url("fonts/familjen-grotesk-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); font-display: swap; }
+:root { --ink: #10182B; --groove: #2A3347; --sun: #FFC21A; }
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; min-height: 100svh;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5vw;
+  padding: 6vh 7vw;
+  color: var(--ink); background: var(--sun);
+  font: 400 clamp(1.15rem, 1.5vw, 1.5rem)/1.45 "Familjen Grotesk", system-ui, sans-serif;
+}
+h1 { font: 700 clamp(2.1rem, 4.3vw, 5rem)/1.12 Unbounded, sans-serif; letter-spacing: -0.035em; text-wrap: balance; }
+p { margin-top: 1.1em; max-width: 25em; text-wrap: pretty; }
+a { color: inherit; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+
+.puck { position: relative; width: min(78vh, 41vw); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.puck:focus-visible { border-radius: 50%; }
+.puck svg { display: block; width: 100%; height: 100%; transition: transform 0.12s; }
+.puck:active svg { transform: scale(0.98); }
+.smile { transform-origin: 256px 256px; transition: transform 0.45s ease-out; }
+.smile circle { fill: none; stroke-width: 44; stroke-linecap: round; opacity: 0; transition: opacity 0.25s 0.1s; }
+.smile .on { opacity: 1; }
+.awake { transition: transform 0.12s; transform-origin: 256px 226px; }
+.happy { opacity: 0; }
+.full .awake { transform: scaleY(0); }
+.full .happy { opacity: 1; transition: opacity 0.1s 0.1s; }
+.puck span { position: absolute; inset: 61% 18% auto; font: 700 min(3.5vh, 1.85vw)/1.2 "Familjen Grotesk", system-ui, sans-serif; }
+
+@media (max-width: 760px), (max-aspect-ratio: 1/1) {
+  body { grid-template-columns: 1fr; align-content: space-evenly; gap: 6vh; }
+  .puck { width: min(86vw, 50vh); justify-self: center; }
+  .puck span { font-size: min(4vw, 2.3vh); }
+  h1 { font-size: clamp(1.8rem, 8.4vw, 4.6rem); }
+}
+@media (prefers-reduced-motion: reduce) { .puck * { transition: none !important; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Go where the puck is.</h1>
+  <p><strong>HabitPuck</strong> is a small round habit tracker for your home. Drink water, read a page, call a friend: do it, tap it, done. Your phone stays where it is.</p>
+  <p>Coming in 2027. <a href="https://github.com/habitpuck">Follow along on GitHub</a></p>
+</main>
+<button class="puck" type="button">
+  <svg viewBox="0 0 512 512" aria-hidden="true">
+    <circle cx="256" cy="256" r="256" fill="#10182B"/>
+    <circle cx="256" cy="256" r="216" fill="none" stroke="#2A3347" stroke-width="44"/>
+    <g class="smile"></g>
+    <g class="awake" fill="#fff"><circle cx="194" cy="226" r="34"/><circle cx="318" cy="226" r="34"/></g>
+    <path class="happy" d="M160 238q34-52 68 0M284 238q34-52 68 0" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+  </svg>
+  <span aria-live="polite">See you in 2027</span>
+</button>
+<script>
+  // Every habit adds a piece to the smile. All five close the ring.
+  const habits = [['Drink water', '#F2602E'], ['Read a page', '#2F6BE4'], ['Call a friend', '#E0448A'], ['Tidy a shelf', '#0B8F6A'], ['Draw something', '#FFC21A']];
+  const puck = document.querySelector('.puck'), smile = puck.querySelector('.smile'), label = puck.querySelector('span');
+  const step = 2 * Math.PI * 216 / habits.length, gap = 58;
+  smile.innerHTML = habits.map(([, color], i) => `<circle cx="256" cy="256" r="216" stroke="${color}" stroke-dasharray="${step - gap} 9999" stroke-dashoffset="${-i * step - gap / 2}"/>`).join('');
+  let done = 2;
+  const show = (text) => {
+    smile.style.transform = `rotate(${90 + 180 * done / habits.length}deg) scaleY(-1)`;
+    [...smile.children].forEach((c, i) => c.classList.toggle('on', i < done));
+    puck.classList.toggle('full', done === habits.length);
+    label.textContent = text;
+  };
+  puck.addEventListener('click', () => {
+    done = done === habits.length ? 2 : done + 1;
+    show(done === 2 ? 'See you in 2027' : habits[done - 1][0]);
+  });
+  show('See you in 2027');
+</script>
+</body>
+</html>
