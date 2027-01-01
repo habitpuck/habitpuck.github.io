@@ -1,0 +1,47 @@
+@font-face { font-family: Unbounded; font-weight: 700; src: url("fonts/unbounded.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 400; src: url("fonts/familjen-grotesk-400.woff2") format("woff2"); font-display: swap; }
+@font-face { font-family: "Familjen Grotesk"; font-weight: 700; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); font-display: swap; }
+:root { --ink: #10182B; --groove: #2A3347; --steel: #566178; --floor: #E4EAF3; --paper: #F8FAFD; --sun: #FFC21A; --blue: #2F6BE4; --orange: #F2602E; --green: #08785A; --side: clamp(20px, 7vw, 120px); }
+* { box-sizing: border-box; margin: 0; }
+html { font: 400 clamp(1.1rem, 1.25vw, 1.3rem)/1.5 "Familjen Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--floor); -webkit-text-size-adjust: 100%; }
+h1, h2, .brand { font-family: Unbounded, sans-serif; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.1rem, 4.6vw, 4.8rem); }
+h2 { font-size: clamp(1.4rem, 2.3vw, 2.3rem); }
+h3 { font-size: 1.15em; line-height: 1.3; }
+p { max-width: 34em; text-wrap: pretty; }
+p + p, p + ul, ul + p { margin-top: 0.9em; }
+a { color: inherit; font-weight: 700; text-underline-offset: 0.22em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 4px solid var(--ink); outline-offset: 5px; border-radius: 4px; }
+img { display: block; }
+
+/* The top of a page is one field of colour, and a puck lies across its edge. */
+.top { background: var(--field); color: var(--on, var(--ink)); padding: 28px var(--side) 0; margin-bottom: clamp(90px, 11vw, 190px); }
+.top :focus-visible { outline-color: currentColor; }
+.top nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
+.brand { font-size: 1.1rem; text-decoration: none; margin-right: auto; padding-right: 20px; }
+.top nav a { text-decoration: none; }
+.top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5vw; align-items: end; padding-top: clamp(50px, 8vw, 130px); }
+.hero > div:first-child { padding-bottom: clamp(40px, 6vw, 100px); }
+.hero p { margin-top: 1.1em; font-size: 1.15em; max-width: 26em; }
+
+/* Pictures of pucks are what the real program draws, cut round and put into a case. */
+.puck { aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: #000; border: clamp(6px, 0.9vw, 14px) solid var(--ink); }
+.puck img { width: 100%; height: 100%; }
+.hero .puck { width: min(100%, 560px); justify-self: end; margin-bottom: clamp(-150px, -8vw, -60px); }
+
+main { padding: 0 var(--side) 9vw; display: grid; gap: clamp(64px, 8vw, 130px); }
+main > * { min-width: 0; }
+.split { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 20px 5vw; align-items: start; }
+.note { background: var(--ink); color: #fff; padding: 20px 26px; border-radius: 16px; max-width: none; }
+.more { margin-top: 1.2em; }
+
+footer { padding: 32px var(--side) 48px; color: var(--steel); font-size: 0.95em; }
+
+@media (max-width: 800px) {
+  .hero, .split { grid-template-columns: minmax(0, 1fr); }
+  .hero { gap: 0; }
+  .hero > div:first-child { padding-bottom: 32px; }
+  .hero .puck { width: min(78vw, 400px); justify-self: center; margin-bottom: -60px; }
+}
+@media (max-width: 560px) { .brand { flex-basis: 100%; } .top nav { gap: 6px 20px; } }

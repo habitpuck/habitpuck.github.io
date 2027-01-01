@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why HabitPuck | HabitPuck</title>
+<meta name="description" content="Track what you do, then change it. Why a small round thing may be better at that than another app.">
+<!-- Not linked from the front page yet, so search engines should not show it either. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#FFC21A">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+<style>
+.counter { display: grid; align-content: center; justify-items: center; gap: 0.15em; padding: 0; color: #fff; cursor: pointer; font: inherit; box-shadow: inset 0 0 0 clamp(14px, 2.2vw, 34px) var(--groove); -webkit-tap-highlight-color: transparent; }
+.counter .number { font: 700 clamp(4.5rem, 10vw, 9.5rem)/1 Unbounded, sans-serif; letter-spacing: -0.04em; }
+.counter .what { font-weight: 700; font-size: 1.15em; }
+.counter .when { color: #9AA6B8; font-weight: 700; }
+.counter.hit { animation: hit 0.32s ease-out; }
+@keyframes hit { from { background: var(--sun); color: var(--ink); } }
+.pair { display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(-1 * var(--side)); }
+.pair > div { padding: clamp(36px, 5vw, 84px) var(--side); color: #fff; }
+.track { background: var(--blue); }
+.build { background: #7D4FD9; }
+.pair h2 { margin-bottom: 0.7em; }
+.without { list-style: none; padding: 0; display: grid; gap: 0.9em; max-width: 36em; }
+@media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .counter.hit { animation: none; } }
+</style>
+</head>
+<body>
+<header class="top" style="--field: var(--sun)">
+  <nav aria-label="Main">
+    <a class="brand" href="./">HabitPuck</a>
+    <a href="why.html" aria-current="page">Why</a>
+    <a href="how.html">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html">Contributing</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Track habits. Build habits.</h1>
+      <p>HabitPuck is a small round thing that sits where your habits happen. It shows you what you really do. If you like, it also helps you change it.</p>
+    </div>
+    <button class="puck counter" type="button">
+      <span class="number">0</span>
+      <span class="what">Taps on this puck</span>
+      <span class="when">today</span>
+    </button>
+  </div>
+</header>
+<main>
+  <section class="split">
+    <h2>You can’t change what you don’t measure</h2>
+    <div>
+      <p>That is a bit too strong, some things change by themselves. But keeping a record is one of the best supported ways to do more of something. In studies on exercise and eating it explained more of the difference between programmes than any other technique.</p>
+      <p>So that is where the puck starts: one tap, and it is counted.</p>
+      <p class="more"><a href="https://github.com/habitpuck/research/blob/main/evidence.md">What studies say, and what they do not</a></p>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div class="track">
+      <h2>Track</h2>
+      <p>How often do you swear? How many coffees is it really? How often does the fridge door open?</p>
+      <p>No goal, no verdict. Just a number you did not know before.</p>
+    </div>
+    <div class="build">
+      <h2>Build</h2>
+      <p>Once you know where you stand, add a target: daily, 1000 words, or wine at most once a week. Tie it to something you do anyway, like breakfast.</p>
+      <p>And if you tend to forget, the puck reminds you in your own words.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>Why a thing and not an app?</h2>
+    <div>
+      <p>Your phone has a thousand jobs, the puck has one. It sits by the kettle or next to your book. You see it without looking for it, and nothing else on it wants your attention.</p>
+      <p>To be honest, nobody has shown yet that a separate device makes habits stick any better. One small study found that people look at an object in the room more often than at a screen. We think it is worth a try.</p>
+      <p class="more"><a href="https://github.com/habitpuck/research/blob/main/devices.md">What is known about physical trackers</a></p>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>What it leaves out</h2>
+    <ul class="without">
+      <li><strong>Guilt.</strong> There is no sad face. One missed day hardly matters, coming back does.</li>
+      <li><strong>Points and rankings.</strong> It is your habit, not a league.</li>
+      <li><strong>Accounts and clouds.</strong> Everything stays on a computer in your home, and you can take it with you as a file.</li>
+      <li><strong>Magic numbers.</strong> Habits take weeks for some and most of a year for others. Nobody can promise you 21 days.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>HabitPuck is free software and a hobby project, not a medical product. <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
+<script>
+// It counts, that is all. Like the real one.
+const puck = document.querySelector('.counter'), number = puck.querySelector('.number');
+puck.addEventListener('click', () => {
+  number.textContent = Number(number.textContent) + 1;
+  puck.classList.remove('hit');
+  void puck.offsetWidth; // starts the animation again
+  puck.classList.add('hit');
+});
+</script>
+</body>
+</html>

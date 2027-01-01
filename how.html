@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to use it | HabitPuck</title>
+<meta name="description" content="One thing, six things, or six things with a target: three ways to use HabitPuck.">
+<!-- Not linked from the front page yet, so search engines should not show it either. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#2F6BE4">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+<style>
+.way { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px 6vw; align-items: center; }
+.way h2 { margin-bottom: 0.6em; }
+.way > .puck { width: min(100%, 400px); justify-self: center; }
+.turned > .puck { order: 1; }
+.two { display: grid; grid-template-columns: 1fr 1fr; }
+.two .puck { width: 112%; }
+.two .puck:last-child { margin: 34% 0 0 -12%; }
+.scroll { overflow-x: auto; margin-top: 2em; }
+table { width: 100%; min-width: 620px; border-collapse: collapse; table-layout: fixed; }
+th { font: 700 1.25rem/1.2 Unbounded, sans-serif; letter-spacing: -0.02em; text-align: left; color: #fff; padding: 18px 22px; }
+th:nth-child(1) { background: var(--ink); } th:nth-child(2) { background: var(--groove); } th:nth-child(3) { background: #465069; }
+td { padding: 15px 22px; vertical-align: top; border-bottom: 2px solid #c9d2e1; }
+td strong { display: block; }
+.none { color: var(--steel); }
+dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 0.7em 1.6em; max-width: 40em; }
+dt { font-weight: 700; } dd { margin: 0; }
+@media (max-width: 800px) {
+  .way { grid-template-columns: minmax(0, 1fr); }
+  .way > .puck { width: min(70vw, 340px); }
+  .turned > .puck { order: 0; }
+  dl { grid-template-columns: 1fr; gap: 0; } dd { margin-bottom: 0.9em; }
+}
+</style>
+</head>
+<body>
+<header class="top" style="--field: var(--blue); --on: #fff">
+  <nav aria-label="Main">
+    <a class="brand" href="./">HabitPuck</a>
+    <a href="why.html">Why</a>
+    <a href="how.html" aria-current="page">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html">Contributing</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>One puck, three ways to use it</h1>
+      <p>Count a single thing, tick off up to six, or give each of them a target and a reminder.</p>
+    </div>
+    <div class="puck"><img src="pucks/six-with-a-plan.webp" width="466" height="466" alt="The display of a puck: six habits in a circle around a face"></div>
+  </div>
+</header>
+<main>
+  <section class="way">
+    <div class="two">
+      <div class="puck"><img src="pucks/one-thing.webp" width="466" height="466" alt="Display with a large 7: swear jar, today"></div>
+      <div class="puck"><img src="pucks/fridge-door.webp" width="466" height="466" alt="Display with a large 4: fridge door, today"></div>
+    </div>
+    <div>
+      <h2>One thing</h2>
+      <p>The puck has a single job, and every tap counts one more. A swear jar without the jar. Glasses of water. Coffees.</p>
+      <p>Or stick it to the fridge. A puck with a motion sensor counts by itself whenever the door opens.</p>
+    </div>
+  </section>
+
+  <section class="way turned">
+    <div class="puck"><img src="pucks/six-things.webp" width="466" height="466" alt="Six habits in a circle: fresh air, coffee, read a page, say thanks, make the bed, play piano"></div>
+    <div>
+      <h2>Six things</h2>
+      <p>Six habits around the edge, one tap each. The bright ones are still open, the pale ones are done. Whatever has no target simply shows how often it was today.</p>
+      <p>The more you have done, the more the face in the middle smiles. If you want more than six, swipe to the next page. But fewer is easier.</p>
+    </div>
+  </section>
+
+  <section class="way">
+    <div class="two">
+      <div class="puck"><img src="pucks/reminder.webp" width="466" height="466" alt="Reminder on the display: 1000 words yet?"></div>
+      <div class="puck"><img src="pucks/countdown.webp" width="466" height="466" alt="Countdown on the display: 1:57 left for stretching"></div>
+    </div>
+    <div>
+      <h2>Six things, with a target</h2>
+      <p>Some habits need more than a tap: ten minutes of silence, 1000 words, work and breaks in turn. The puck runs the clock and asks at the end whether you finished.</p>
+      <p>Each habit can have its own target, and its own reminder in the words you want to hear.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="split">
+      <h2>Track, target, remind</h2>
+      <p>You set up a habit in the browser, from left to right. Only the first step is needed. You can always add the others later.</p>
+    </div>
+    <div class="scroll" tabindex="0" role="region" aria-label="Examples">
+      <table>
+        <thead><tr><th scope="col">Track</th><th scope="col">Target</th><th scope="col">Remind</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Swearing</strong>tick off</td><td class="none">no target</td><td class="none">no reminder</td></tr>
+          <tr><td><strong>Floss</strong>tick off</td><td>every day, before going to bed</td><td>at 22:00: “Don’t forget to floss tonight!”</td></tr>
+          <tr><td><strong>Write</strong>count words</td><td>every day, 1000 words</td><td>at 20:00: “1000 words yet?”</td></tr>
+          <tr><td><strong>Stretch</strong>time</td><td>twice a day, 2 minutes</td><td>at 11:00 and 16:00: “Time for a stretch!”</td></tr>
+          <tr><td><strong>Wine</strong>tick off</td><td>at most once a week</td><td class="none">no reminder</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>Good to know</h2>
+    <dl>
+      <dt>Tapped by mistake?</dt><dd>You have five seconds to undo it. After that, correct it in the browser.</dd>
+      <dt>Not finished?</dt><dd>Say so when the puck asks. It notes your try, but does not count it.</dd>
+      <dt>No Wi-Fi?</dt><dd>The puck keeps counting and reminding. It sends everything later.</dd>
+      <dt>Missed a day?</dt><dd>New day, new face-off.</dd>
+      <dt>No device?</dt><dd>A virtual puck runs in your browser, with the same program as the real one.</dd>
+    </dl>
+  </section>
+
+  <section class="split">
+    <h2>Every detail</h2>
+    <p>The <a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/README.md">user guide</a> covers installation, every setting and every screen.</p>
+  </section>
+</main>
+<footer>
+  <p>HabitPuck is free software and a hobby project, not a medical product. <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
+</body>
+</html>

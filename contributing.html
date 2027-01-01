@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing | HabitPuck</title>
+<meta name="description" content="Six ways to help with HabitPuck. Most of them need no code.">
+<!-- Not linked from the front page yet, so search engines should not show it either. -->
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#08785A">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+<style>
+.jobs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 76px) 6vw; }
+.jobs h2 { font-size: clamp(1.15rem, 1.7vw, 1.7rem); margin-bottom: 0.6em; }
+@media (max-width: 800px) { .jobs { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top" style="--field: var(--green); --on: #fff">
+  <nav aria-label="Main">
+    <a class="brand" href="./">HabitPuck</a>
+    <a href="why.html">Why</a>
+    <a href="how.html">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html" aria-current="page">Contributing</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Pass the puck</h1>
+      <p>HabitPuck is a hobby project that anyone can join. Most ways to help need no code at all.</p>
+    </div>
+    <div class="puck"><img src="pucks/count.webp" width="466" height="466" alt="Display with the number 1000, words, and a button to confirm"></div>
+  </div>
+</header>
+<main>
+  <ul class="jobs">
+    <li>
+      <h2>Try it and tell us what confused you</h2>
+      <p>The test run takes about 40 minutes. What you stumbled over is worth more than praise.</p>
+      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/docs/test-run.md">The test run</a></p>
+    </li>
+    <li>
+      <h2>Translate it</h2>
+      <p>One file per language, no code. The puck and the browser use the same one.</p>
+      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/locales/README.md">How to translate</a></p>
+    </li>
+    <li>
+      <h2>Suggest a habit</h2>
+      <p>The library wants good ideas from every part of life, big and small. Above all those that have nothing to do with sport.</p>
+      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/library/README.md">The library</a></p>
+    </li>
+    <li>
+      <h2>Bring a board</h2>
+      <p>You have another round board and know some C++? Everything that depends on the board is in one folder.</p>
+      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/firmware/README.md">The firmware guide</a></p>
+    </li>
+    <li>
+      <h2>Check our sources</h2>
+      <p>“This study does not say that” is the most useful thing you can tell us.</p>
+      <p><a href="https://github.com/habitpuck/research">The research</a></p>
+    </li>
+    <li>
+      <h2>Write code</h2>
+      <p>For anything larger than a fix, open an issue first. HabitPuck stays small on purpose.</p>
+      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/CONTRIBUTING.md">Contributing to the code</a></p>
+    </li>
+  </ul>
+
+  <section class="split">
+    <h2>It stays open</h2>
+    <div>
+      <p>You may use, change and even sell HabitPuck. Whoever passes on a changed version has to pass on its source as well, so nobody can take it away from the others. That is what the <a href="https://github.com/habitpuck/habitpuck/blob/main/LICENSE">EUPL-1.2</a> says.</p>
+      <p>You keep the copyright to what you contribute. The texts of the research repo are under CC BY-SA 4.0.</p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>HabitPuck is free software and a hobby project, not a medical product. <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
+</body>
+</html>
