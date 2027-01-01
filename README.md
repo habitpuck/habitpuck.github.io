@@ -4,37 +4,45 @@ The website of HabitPuck. Static pages, no build step, no tracking, no requests 
 
 | File | Page |
 |---|---|
-| `index.html` | placeholder, the only page that is public for now |
+| `index.html` | everything at a glance, with a puck that leads to the other pages, and **Get HabitPuck** |
 | `why.html` | why HabitPuck |
 | `how.html` | the three ways to use it, and how a habit is set up |
 | `hardware.html` | picking the right hardware |
 | `contributing.html` | how to help |
+| `about.html` | who is behind it, and how AI is used |
 
-- `pages.css`: the look of the four pages. `index.html` brings its own
+- `pages.css`: the look of all pages. What only one page needs is in its own `<style>`
 - `pucks/`: real screens of the firmware, photographed in the virtual puck. Replace them when the screens change
+- `preview.png`: the picture that messengers and social networks show next to a link
 - `logo.svg`: the mark, a copy of `design/brand/logo.svg` from the main repo
-- `fonts/`: Unbounded and Familjen Grotesk, both under the SIL Open Font License
+- `fonts/`: Unbounded and Familjen Grotesk, both under the SIL Open Font License. Unbounded only holds the letters we need, umlauts included
 
-Preview it by opening a page in a browser. GitHub Pages publishes the `main` branch at https://habitpuck.github.io.
+Preview it with `python3 -m http.server` in this folder. GitHub Pages publishes the `main` branch at https://www.habitpuck.de.
 
-## Making the four pages public
+**One colour per page.** Each page has the colour of its field on the puck of the front page. Header and footer are the same everywhere, so a new page or a new name has to be changed in all files.
 
-They link to each other, but nothing links to them, and `noindex` keeps search engines away. Whoever knows the address can read them, and so can everyone who looks into this repo. Once they are ready:
+**The ticks on the front page** come from the browser, which knows what you have visited (`:visited` in CSS). We store nothing and see nothing. To start over, clear the history.
 
-1. Link them in `index.html`.
-2. Delete the line `<meta name="robots" content="noindex">` in each of them.
-3. Check that the links to the code and research repos work, both have to be public.
+## Once the code is public
+
+Until then, no link may point into the code repo, because it is empty. Afterwards:
+
+1. `index.html`: in the section `get`, replace "coming soon" and the waiting text with the way to install it. The button at the top says "coming soon" as well.
+2. `contributing.html`: merge the two lists and link the test run, `locales/`, `library/`, `firmware/` and `CONTRIBUTING.md`.
+3. `hardware.html`: link the list of supported hardware. `how.html`: link the user guide.
 
 ## What belongs here
 
 The website explains, the repos document. So there is no roadmap here, no status of boards and no manual, only links to them. Claims about habits need support in the [evidence](https://github.com/habitpuck/research/blob/main/evidence.md).
+
+What we say about AI has to stay true. If an agent joins, leaves or does something else, change `about.html`.
 
 ## Custom domain
 
 Do this in order. A domain that is set here before DNS works takes the page offline.
 
 1. In the organization settings under **Pages**, verify `habitpuck.de`, so nobody else can claim it.
-2. In this repo under **Settings → Pages**, enter `habitpuck.de` as custom domain. GitHub adds the `CNAME` file itself, so pull afterwards.
+2. In this repo under **Settings → Pages**, enter `www.habitpuck.de` as custom domain. `habitpuck.de` then leads there by itself. GitHub adds the `CNAME` file itself, so pull afterwards.
 3. Right after that, create these DNS records:
 
    | Name | Type | Value |

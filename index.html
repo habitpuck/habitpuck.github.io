@@ -3,85 +3,209 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HabitPuck, coming in 2027</title>
-<meta name="description" content="A small round habit tracker for your home. Coming in 2027.">
+<title>HabitPuck, a small round habit tracker for your home</title>
+<meta name="description" content="One tap, and it is counted. A free and open habit tracker on a small round display. No account, no cloud, no guilt.">
 <meta name="theme-color" content="#FFC21A">
+<meta property="og:title" content="HabitPuck, a small round habit tracker for your home">
+<meta property="og:description" content="One tap, and it is counted. A free and open habit tracker on a small round display. No account, no cloud, no guilt.">
+<meta property="og:url" content="https://www.habitpuck.de/">
+<meta property="og:image" content="https://www.habitpuck.de/preview.png">
+<link rel="canonical" href="https://www.habitpuck.de/">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
 <style>
-@font-face { font-family: Unbounded; font-weight: 700; src: url("fonts/unbounded.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Familjen Grotesk"; font-weight: 400; src: url("fonts/familjen-grotesk-400.woff2") format("woff2"); font-display: swap; }
-@font-face { font-family: "Familjen Grotesk"; font-weight: 700; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); font-display: swap; }
-:root { --ink: #10182B; --groove: #2A3347; --sun: #FFC21A; }
-* { box-sizing: border-box; margin: 0; }
-body {
-  min-height: 100vh; min-height: 100svh;
-  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5vw;
-  padding: 6vh 7vw;
-  color: var(--ink); background: var(--sun);
-  font: 400 clamp(1.15rem, 1.5vw, 1.5rem)/1.45 "Familjen Grotesk", system-ui, sans-serif;
-}
-h1 { font: 700 clamp(2.1rem, 4.3vw, 5rem)/1.12 Unbounded, sans-serif; letter-spacing: -0.035em; text-wrap: balance; }
-p { margin-top: 1.1em; max-width: 25em; text-wrap: pretty; }
-a { color: inherit; font-weight: 700; text-underline-offset: 0.25em; text-decoration-thickness: 2px; }
-:focus-visible { outline: 4px solid var(--ink); outline-offset: 6px; border-radius: 4px; }
+.hero { align-items: center; padding-bottom: clamp(40px, 5vw, 90px); padding-top: clamp(36px, 4.5vw, 80px); }
+.hero > div:first-child { padding-bottom: 0; }
+.top { margin-bottom: 0; }
+.display { justify-self: end; width: min(100%, 600px, 74vh); }
+.display p { font-size: 1em; margin: 18px auto 0; text-align: center; max-width: 24em; }
 
-.puck { position: relative; width: min(78vh, 41vw); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; -webkit-tap-highlight-color: transparent; }
-.puck:focus-visible { border-radius: 50%; }
-.puck svg { display: block; width: 100%; height: 100%; transition: transform 0.12s; }
-.puck:active svg { transform: scale(0.98); }
-.smile { transform-origin: 256px 256px; transition: transform 0.45s ease-out; }
-.smile circle { fill: none; stroke-width: 44; stroke-linecap: round; opacity: 0; transition: opacity 0.25s 0.1s; }
-.smile .on { opacity: 1; }
-.awake { transition: transform 0.12s; transform-origin: 256px 226px; }
-.happy { opacity: 0; }
-.full .awake { transform: scaleY(0); }
-.full .happy { opacity: 1; transition: opacity 0.1s 0.1s; }
-.puck span { position: absolute; inset: 61% 18% auto; font: 700 min(3.5vh, 1.85vw)/1.2 "Familjen Grotesk", system-ui, sans-serif; }
+/* The fields know by themselves what has been read: the browser colours visited links. Nothing is stored or sent for that. */
+.wheel { display: block; width: 100%; }
+.wheel a { color: var(--t); font-weight: 700; }
+.wheel .field { fill: var(--c); stroke: none; }
+.wheel .band { fill: #2A3347; }
+.wheel .icon { fill: none; stroke: var(--t); stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.wheel .icon [fill="currentColor"] { fill: var(--t); }
+.wheel text { fill: var(--t); font-size: 24px; text-anchor: middle; }
+.wheel .tick { fill: var(--c); }
+.wheel .tick-mark { fill: none; stroke: var(--c); stroke-width: 3.6; stroke-linecap: round; stroke-linejoin: round; }
+.wheel .smile { fill: #2A3347; }
+.wheel .eye { fill: #fff; }
+.wheel a:visited .field { fill: #10182B; }
+.wheel a:visited .band { fill: var(--c); }
+.wheel a:visited text { fill: #9AA6B8; }
+.wheel a:visited .icon { stroke: #9AA6B8; }
+.wheel a:visited .icon [fill="currentColor"] { fill: #9AA6B8; }
+.wheel a:visited .tick { fill: #9AA6B8; }
+.wheel a:visited .tick-mark { stroke: #10182B; }
+.wheel a:visited .smile { fill: #fff; }
+.wheel a { outline: none; }
+.wheel a:hover .field { stroke: #fff; stroke-width: 4; }
+.wheel a:focus-visible .field { stroke: #fff; stroke-width: 8; }
 
-@media (max-width: 760px), (max-aspect-ratio: 1/1) {
-  body { grid-template-columns: 1fr; align-content: space-evenly; gap: 6vh; }
-  .puck { width: min(86vw, 50vh); justify-self: center; }
-  .puck span { font-size: min(4vw, 2.3vh); }
-  h1 { font-size: clamp(1.8rem, 8.4vw, 4.6rem); }
+main { padding: 0; gap: 0; }
+.band-of { background: var(--field); color: var(--on, var(--ink)); padding: clamp(56px, 7vw, 130px) var(--side); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 6vw; align-items: center; }
+.band-of :focus-visible { outline-color: currentColor; }
+.band-of.words { align-items: start; }
+.band-of h2 { font-size: clamp(1.6rem, 3.1vw, 3.3rem); }
+.band-of h2 + p { margin-top: 1em; }
+.band-of p { font-size: 1.1em; }
+.links { display: flex; flex-wrap: wrap; gap: 0.4em 1.4em; }
+.three { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; }
+.three .puck:nth-child(1) { margin-right: -8%; } .three .puck:nth-child(2) { scale: 1.16; z-index: 1; } .three .puck:nth-child(3) { margin-left: -8%; }
+.sizes { display: flex; align-items: flex-end; justify-content: flex-end; }
+.sizes .puck { flex: none; width: calc(var(--mm) / 47 * 36%); margin-left: -3%; }
+.german { grid-template-columns: minmax(0, 1fr); }
+.german h2 { font-size: clamp(2.1rem, 4.35vw, 7rem); hyphens: manual; }
+.soon { display: inline-block; background: var(--sun); color: var(--ink); font: 700 max(1.05rem, 0.42em)/1 "Familjen Grotesk", sans-serif; letter-spacing: 0; padding: 0.5em 0.8em; border-radius: 2em; vertical-align: 0.35em; }
+@media (max-width: 800px) {
+  .band-of { grid-template-columns: minmax(0, 1fr); }
+  .display { justify-self: center; margin-top: 36px; }
+  .german h2 { font-size: 10vw; }
+  .sizes { justify-content: center; } .three, .sizes { margin-top: 12px; }
 }
-@media (prefers-reduced-motion: reduce) { .puck * { transition: none !important; } }
 </style>
 </head>
 <body>
-<main>
-  <h1>Go where the puck is.</h1>
-  <p><strong>HabitPuck</strong> is a small round habit tracker for your home. Put it where the habit happens: by the kettle, next to your book, at the door.</p>
-  <p>One puck. One job. Missed a day? New day, new face-off.</p>
-  <p>Coming in 2027. <a href="https://github.com/habitpuck">Follow along on GitHub</a></p>
-</main>
-<button class="puck" type="button">
-  <svg viewBox="0 0 512 512" aria-hidden="true">
-    <circle cx="256" cy="256" r="256" fill="#10182B"/>
-    <circle cx="256" cy="256" r="216" fill="none" stroke="#2A3347" stroke-width="44"/>
-    <g class="smile"></g>
-    <g class="awake" fill="#fff"><circle cx="194" cy="226" r="34"/><circle cx="318" cy="226" r="34"/></g>
-    <path class="happy" d="M160 238q34-52 68 0M284 238q34-52 68 0" fill="none" stroke="#fff" stroke-width="24" stroke-linecap="round"/>
+<header class="top" style="--field: var(--sun)">
+  <nav aria-label="Main">
+    <a class="brand" href="./" aria-current="page">HabitPuck</a>
+    <a href="why.html">Why</a>
+    <a href="how.html">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="about.html">About</a>
+    <a class="get" href="#get">Get HabitPuck</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>Go where the puck is.</h1>
+      <p>HabitPuck is a small round habit tracker for your home. Put it where the habit happens: by the kettle, next to your book, at the door. One tap, and it is counted.</p>
+      <p class="actions"><a class="button" href="#get">Get HabitPuck <span>coming soon</span></a> <a href="how.html">See how it works</a></p>
+    </div>
+    <div class="display">
+  <svg class="wheel" viewBox="-13 -13 492 492" role="group" aria-label="The pages as fields of a puck">
+    <circle cx="233" cy="233" r="246" fill="#10182B"/><circle cx="233" cy="233" r="233"/>
+    <a href="why.html" style="--c: var(--purple); --t: #fff">
+      <path class="field" d="M237.0 151.1L237.0 26.0A207 207 0 0 1 410.2 126.1L301.9 188.6A82 82 0 0 0 237.0 151.1Z"/>
+      <path class="band" d="M237.0 19.0L237.0 0.0A233 233 0 0 1 432.8 113.1L416.3 122.6A214 214 0 0 0 237.0 19.0Z"/>
+      <svg class="icon" x="289" y="59" width="44" height="44" viewBox="0 0 96 96"><path fill="currentColor" stroke="none" d="M48 8c17 0 30 13 30 29 0 11-6 18-11 24-2 3-3 5-3 8H32c0-3-1-5-3-8-5-6-11-13-11-24C18 21 31 8 48 8z"/><path d="M37 84h22" stroke-width="9"/></svg>
+      <circle class="tick" cx="345" cy="85" r="11"/><path class="tick-mark" d="M340 85.5l3.5 3.5 6.5-7.5"/>
+      <text x="311" y="139">Why</text>
+      <circle class="smile" cx="201.8" cy="251.0" r="5.5"/>
+    </a>
+    <a href="how.html" style="--c: var(--blue); --t: #fff">
+      <path class="field" d="M305.9 195.5L414.2 133.0A207 207 0 0 1 414.2 333.0L305.9 270.5A82 82 0 0 0 305.9 195.5Z"/>
+      <path class="band" d="M420.3 129.5L436.8 120.0A233 233 0 0 1 436.8 346.0L420.3 336.5A214 214 0 0 0 420.3 129.5Z"/>
+      <svg class="icon" x="357" y="187" width="44" height="44" viewBox="0 0 96 96"><path fill="currentColor" stroke="none" d="M40 44V17a8 8 0 0 1 16 0v22l19 5c6 2 10 7 9 14l-3 18c-1 7-7 12-14 12H48c-5 0-9-2-12-6L17 59c-3-4-3-9 1-12 3-3 8-2 11 1z"/><path d="M27 23a21 21 0 0 1 42 0" stroke-width="8"/></svg>
+      <circle class="tick" cx="413" cy="213" r="11"/><path class="tick-mark" d="M408 213.5l3.5 3.5 6.5-7.5"/>
+      <text x="379" y="273">How</text>
+      <circle class="smile" cx="211.8" cy="262.1" r="5.5"/>
+    </a>
+    <a href="hardware.html" style="--c: var(--orange); --t: #10182B">
+      <path class="field" d="M301.9 277.4L410.2 339.9A207 207 0 0 1 237.0 440.0L237.0 314.9A82 82 0 0 0 301.9 277.4Z"/>
+      <path class="band" d="M416.3 343.4L432.8 352.9A233 233 0 0 1 237.0 466.0L237.0 447.0A214 214 0 0 0 416.3 343.4Z"/>
+      <svg class="icon" x="293" y="361" width="44" height="44" viewBox="0 0 96 96"><circle cx="48" cy="48" r="37"/><circle cx="48" cy="48" r="12" fill="currentColor" stroke="none"/></svg>
+      <circle class="tick" cx="349" cy="387" r="11"/><path class="tick-mark" d="M344 387.5l3.5 3.5 6.5-7.5"/>
+      <text x="315" y="345">Hardware</text>
+      <circle class="smile" cx="225.5" cy="268.2" r="5.5"/>
+    </a>
+    <a href="contributing.html" style="--c: var(--green); --t: #fff">
+      <path class="field" d="M229.0 314.9L229.0 440.0A207 207 0 0 1 55.8 339.9L164.1 277.4A82 82 0 0 0 229.0 314.9Z"/>
+      <path class="band" d="M229.0 447.0L229.0 466.0A233 233 0 0 1 33.2 352.9L49.7 343.4A214 214 0 0 0 229.0 447.0Z"/>
+      <svg class="icon" x="129" y="361" width="44" height="44" viewBox="0 0 96 96"><g fill="currentColor" stroke="none"><circle cx="32" cy="30" r="15"/><path d="M6 82c0-19 10-30 26-30s26 11 26 30c0 2-2 4-4 4H10c-2 0-4-2-4-4z"/><circle cx="68" cy="36" r="12"/><path d="M66 54c14-2 25 8 25 27 0 3-2 5-5 5H68c1-13-1-23-8-30z"/></g></svg>
+      <circle class="tick" cx="185" cy="387" r="11"/><path class="tick-mark" d="M180 387.5l3.5 3.5 6.5-7.5"/>
+      <text x="151" y="345">Contributing</text>
+      <circle class="smile" cx="240.5" cy="268.2" r="5.5"/>
+    </a>
+    <a href="about.html" style="--c: var(--pink); --t: #fff">
+      <path class="field" d="M160.1 270.5L51.8 333.0A207 207 0 0 1 51.8 133.0L160.1 195.5A82 82 0 0 0 160.1 270.5Z"/>
+      <path class="band" d="M45.7 336.5L29.2 346.0A233 233 0 0 1 29.2 120.0L45.7 129.5A214 214 0 0 0 45.7 336.5Z"/>
+      <svg class="icon" x="65" y="187" width="44" height="44" viewBox="0 0 96 96"><circle cx="48" cy="48" r="36" stroke-width="10"/><path d="M32 56c5 12 27 12 32 0" stroke-width="9"/><circle cx="35" cy="38" r="6" fill="currentColor" stroke="none"/><circle cx="61" cy="38" r="6" fill="currentColor" stroke="none"/></svg>
+      <circle class="tick" cx="121" cy="213" r="11"/><path class="tick-mark" d="M116 213.5l3.5 3.5 6.5-7.5"/>
+      <text x="87" y="273">About</text>
+      <circle class="smile" cx="254.2" cy="262.1" r="5.5"/>
+    </a>
+    <a href="#get" style="--c: var(--sun); --t: #10182B">
+      <path class="field" d="M164.1 188.6L55.8 126.1A207 207 0 0 1 229.0 26.0L229.0 151.1A82 82 0 0 0 164.1 188.6Z"/>
+      <path class="band" d="M49.7 122.6L33.2 113.1A233 233 0 0 1 229.0 0.0L229.0 19.0A214 214 0 0 0 49.7 122.6Z"/>
+      <svg class="icon" x="133" y="59" width="44" height="44" viewBox="0 0 96 96"><path d="M48 12v44M29 39l19 19 19-19M14 66v17h68V66" stroke-width="13"/></svg>
+      <circle class="tick" cx="189" cy="85" r="11"/><path class="tick-mark" d="M184 85.5l3.5 3.5 6.5-7.5"/>
+      <text x="155" y="139">Get it</text>
+      <circle class="smile" cx="264.2" cy="251.0" r="5.5"/>
+    </a>
+    <circle class="eye" cx="210" cy="221" r="13"/><circle class="eye" cx="256" cy="221" r="13"/>
   </svg>
-  <span aria-live="polite">See you in 2027</span>
-</button>
-<script>
-  // Every habit adds a piece to the smile. All five close the ring.
-  const habits = [['Drink water', '#F2602E'], ['Read a page', '#2F6BE4'], ['Call a friend', '#E0448A'], ['Tidy a shelf', '#0B8F6A'], ['Draw something', '#FFC21A']];
-  const puck = document.querySelector('.puck'), smile = puck.querySelector('.smile'), label = puck.querySelector('span');
-  const step = 2 * Math.PI * 216 / habits.length, gap = 58;
-  smile.innerHTML = habits.map(([, color], i) => `<circle cx="256" cy="256" r="216" stroke="${color}" stroke-dasharray="${step - gap} 9999" stroke-dashoffset="${-i * step - gap / 2}"/>`).join('');
-  let done = 2;
-  const show = (text) => {
-    smile.style.transform = `rotate(${90 + 180 * done / habits.length}deg) scaleY(-1)`;
-    [...smile.children].forEach((c, i) => c.classList.toggle('on', i < done));
-    puck.classList.toggle('full', done === habits.length);
-    label.textContent = text;
-  };
-  puck.addEventListener('click', () => {
-    done = done === habits.length ? 0 : done + 1;
-    show(done ? habits[done - 1][0] : 'New day');
-  });
-  show('See you in 2027');
-</script>
+    <p>Go ahead, it works. What you have read gets a tick, and the puck starts to smile.</p>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="band-of" style="--field: var(--blue); --on: #fff">
+    <div>
+      <h2>One thing. Six things. Or six with a target.</h2>
+      <p>Count how often you swear. Tick off what you want to do today. Or let the puck run the clock and remind you in your own words.</p>
+      <p><a href="how.html">How to use it</a></p>
+    </div>
+    <div class="three">
+      <div class="puck"><img src="pucks/one-thing.webp" width="466" height="466" alt="Display with a large 7: swear jar, today"></div>
+      <div class="puck"><img src="pucks/six-things.webp" width="466" height="466" alt="Six habits in a circle, two of them done"></div>
+      <div class="puck"><img src="pucks/reminder.webp" width="466" height="466" alt="Reminder on the display: 1000 words yet?"></div>
+    </div>
+  </section>
+
+  <section class="band-of words" style="--field: var(--purple); --on: #fff">
+    <h2>Your phone has a thousand jobs. The puck has one.</h2>
+    <div>
+      <p>It shows you what you really do. If you like, it also helps you change it. Without an account, a cloud, points or a sad face when you miss a day.</p>
+      <p><a href="why.html">Why HabitPuck</a></p>
+    </div>
+  </section>
+
+  <section class="band-of" style="--field: var(--orange)">
+    <div>
+      <h2>You bring the board</h2>
+      <p>HabitPuck does not come in a box. You buy a small round board with a touchscreen, plug it in once, and it becomes a puck. We are building for three of them. None is ready yet, so please wait before you buy one.</p>
+      <p><a href="hardware.html">Picking the right hardware</a></p>
+    </div>
+    <div class="sizes">
+      <div class="puck" style="--mm: 47"><img src="pucks/countdown.webp" alt=""></div>
+      <div class="puck" style="--mm: 44.5"><img src="pucks/six-with-a-plan.webp" alt=""></div>
+      <div class="puck" style="--mm: 37"><img src="pucks/fridge-door.webp" alt=""></div>
+    </div>
+  </section>
+
+  <section class="band-of words" style="--field: var(--green); --on: #fff">
+    <h2>Free, open, and it stays that way</h2>
+    <div>
+      <p>Use it, change it, even sell it. The one thing you cannot do is close it. If you want to help, most of it needs no code, and “this study does not say that” is as welcome as a patch.</p>
+      <p class="links"><a href="contributing.html">Contributing</a> <a href="https://github.com/habitpuck/research">The research behind it</a></p>
+    </div>
+  </section>
+
+  <section class="band-of german" style="--field: var(--pink); --on: #fff">
+    <h2 lang="de">Gewohnheits&shy;erfassungs&shy;gerät</h2>
+    <div>
+      <p>That would be the German word for it. We went with HabitPuck. The rest stayed German: thorough, direct and extremely practical.</p>
+      <p>Built by Stephan Hochhaus and three AI agents, and we say which.</p>
+      <p><a href="about.html">About HabitPuck</a></p>
+    </div>
+  </section>
+
+  <section class="band-of words" id="get" style="--field: var(--ink); --on: #fff">
+    <h2>Get HabitPuck <span class="soon">coming soon</span></h2>
+    <div>
+      <p>It will be a free download for a small computer at home that is always on. There is no shop, no waiting list and no newsletter.</p>
+      <p>The repo is still empty while we finish the first version. Choose <strong>Watch</strong> there, and GitHub tells you when there is something to get.</p>
+      <p>You are missing a date? We are Germans. If we name one, we have to keep it.</p>
+      <p class="actions"><a class="button light" href="https://github.com/habitpuck/habitpuck">Watch the repo on GitHub</a></p>
+    </div>
+  </section>
+</main>
+<footer>
+  <p>© 2027 Stephan Hochhaus. Free software under the EUPL-1.2, and a hobby project, not a medical product.</p>
+  <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
 </body>
 </html>

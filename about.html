@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About | HabitPuck</title>
+<meta name="description" content="Made in Germany by one human and three AI agents. Who decides, who writes, and why HabitPuck does not do small talk.">
+<meta name="theme-color" content="#C72F74">
+<meta property="og:title" content="About | HabitPuck">
+<meta property="og:description" content="Made in Germany by one human and three AI agents. Who decides, who writes, and why HabitPuck does not do small talk.">
+<meta property="og:url" content="https://www.habitpuck.de/about.html">
+<meta property="og:image" content="https://www.habitpuck.de/preview.png">
+<link rel="canonical" href="https://www.habitpuck.de/about.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+<style>
+.word { position: relative; padding: clamp(44px, 6vw, 110px) 0 clamp(60px, 7vw, 120px); }
+.word p { font-size: 1.3em; font-weight: 700; }
+.word h1 { font-size: 4.35vw; margin: 0.25em 0 0.4em; hyphens: manual; }
+.face { position: absolute; right: 0; bottom: 0; translate: 0 55%; width: clamp(150px, 19vw, 320px); border: 0; }
+dl { display: grid; gap: 0.25em; }
+dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 34em; }
+p + dl, dl + p { margin-top: 1.1em; }
+.team { list-style: none; padding: 0; margin-top: 1.4em; max-width: 36em; }
+.team li { border-top: 3px solid var(--ink); padding: 0.8em 0 1em; }
+.team strong { font: 700 1.25em/1.2 Unbounded, sans-serif; letter-spacing: -0.03em; }
+@media (max-width: 800px) { .word h1 { font-size: 10vw; } .word { padding-bottom: 110px; } .face { translate: 0 45%; } }
+</style>
+</head>
+<body>
+<header class="top" style="--field: var(--pink); --on: #fff">
+  <nav aria-label="Main">
+    <a class="brand" href="./">HabitPuck</a>
+    <a href="why.html">Why</a>
+    <a href="how.html">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="about.html" aria-current="page">About</a>
+    <a class="get" href="./#get">Get HabitPuck</a>
+  </nav>
+  <div class="word">
+    <p>The German word for it would be</p>
+    <h1 lang="de">Gewohnheits&shy;erfassungs&shy;gerät</h1>
+    <p>We went with HabitPuck.</p>
+    <div class="puck face"><img src="logo.svg" width="512" height="512" alt=""></div>
+  </div>
+</header>
+<main>
+  <section class="split">
+    <h2>Made in Germany. You will notice.</h2>
+    <div>
+      <p>HabitPuck comes from a country where people sort their rubbish into five bins and wait at a red light at night with no car in sight. Nobody here had to look up what a habit is.</p>
+      <dl>
+        <dt>Thorough</dt><dd>Every tap is on record, with date, time and unit. You may correct it, but you have to do it properly.</dd>
+        <dt>Direct</dt><dd>You flossed four times this week? It says four. Not “amazing”, four.</dd>
+        <dt>Practical</dt><dd>It does its job, then it goes dark. It does not do small talk.</dd>
+      </dl>
+      <p>The smile was a compromise.</p>
+    </div>
+  </section>
+
+  <section class="split" id="ai">
+    <h2>One human, three agents</h2>
+    <div>
+      <p>HabitPuck is built with AI, and we would rather tell you than have you guess.</p>
+      <ul class="team">
+        <li class="human"><strong>Stephan Hochhaus</strong> had the idea and maintains the project. He decides what gets built, what gets thrown out and what gets published. He writes at <a href="https://www.herrhochhaus.de">herrhochhaus.de</a> (in German) and is <a href="https://github.com/yauh">yauh on GitHub</a>.</li>
+        <li><strong>Claude</strong> is an agent by Anthropic. It wrote most of the code, the tests, the drawings and the texts so far, this page included.</li>
+        <li><strong>Mistral</strong> is an agent by Mistral AI.</li>
+        <li><strong>Qwen4</strong> is an agent by Alibaba.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>What that means for you</h2>
+    <dl>
+      <dt>No AI in the puck</dt><dd>HabitPuck counts, it does not guess. Your habits stay on your own computer. No AI gets to see them, and neither do we.</dd>
+      <dt>Agents make mistakes</dt><dd>So the code has automatic tests, and what we say about habits comes <a href="https://github.com/habitpuck/research/blob/main/evidence.md">with its sources</a>. If you find something wrong, please tell us.</dd>
+      <dt>A human is responsible</dt><dd>For the good parts, the bad parts and the jokes about Germans. Stephan is one, he is allowed to.</dd>
+      <dt>Even the pictures say so</dt><dd>They carry Content Credentials, a signed note in the file that Claude delivered it.</dd>
+    </dl>
+  </section>
+
+  <section class="split">
+    <h2>This website</h2>
+    <p>It sets no cookies, counts no visitors and loads nothing from anyone else. It is hosted on GitHub Pages, so GitHub sees the address you come from, as every host does.</p>
+  </section>
+</main>
+<footer>
+  <p>© 2027 Stephan Hochhaus. Free software under the EUPL-1.2, and a hobby project, not a medical product.</p>
+  <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
+</body>
+</html>

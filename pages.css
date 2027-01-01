@@ -1,7 +1,7 @@
 @font-face { font-family: Unbounded; font-weight: 700; src: url("fonts/unbounded.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Familjen Grotesk"; font-weight: 400; src: url("fonts/familjen-grotesk-400.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Familjen Grotesk"; font-weight: 700; src: url("fonts/familjen-grotesk-700.woff2") format("woff2"); font-display: swap; }
-:root { --ink: #10182B; --groove: #2A3347; --steel: #566178; --floor: #E4EAF3; --paper: #F8FAFD; --sun: #FFC21A; --blue: #2F6BE4; --orange: #F2602E; --green: #08785A; --side: clamp(20px, 7vw, 120px); }
+:root { --ink: #10182B; --groove: #2A3347; --steel: #566178; --floor: #E4EAF3; --paper: #F8FAFD; --sun: #FFC21A; --blue: #2F6BE4; --orange: #F2602E; --green: #08785A; --purple: #7D4FD9; --pink: #C72F74; --side: clamp(20px, 7vw, 120px); }
 * { box-sizing: border-box; margin: 0; }
 html { font: 400 clamp(1.1rem, 1.25vw, 1.3rem)/1.5 "Familjen Grotesk", system-ui, sans-serif; color: var(--ink); background: var(--floor); -webkit-text-size-adjust: 100%; }
 h1, h2, .brand { font-family: Unbounded, sans-serif; font-weight: 700; line-height: 1.12; letter-spacing: -0.03em; text-wrap: balance; }
@@ -20,6 +20,7 @@ img { display: block; }
 .top nav { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 26px; }
 .brand { font-size: 1.1rem; text-decoration: none; margin-right: auto; padding-right: 20px; }
 .top nav a { text-decoration: none; }
+.top nav .get { background: var(--ink); color: #fff; padding: 0.35em 0.9em 0.4em; border-radius: 2em; }
 .top nav a:hover, .top nav [aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 0.35em; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 5vw; align-items: end; padding-top: clamp(50px, 8vw, 130px); }
 .hero > div:first-child { padding-bottom: clamp(40px, 6vw, 100px); }
@@ -36,7 +37,17 @@ main > * { min-width: 0; }
 .note { background: var(--ink); color: #fff; padding: 20px 26px; border-radius: 16px; max-width: none; }
 .more { margin-top: 1.2em; }
 
-footer { padding: 32px var(--side) 48px; color: var(--steel); font-size: 0.95em; }
+/* One action of its own per page, everything else is a link. */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; margin-top: 1.6em; }
+.button { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; background: var(--ink); color: #fff; text-decoration: none; padding: 0.7em 1.1em; border-radius: 2em; }
+.button span { background: var(--sun); color: var(--ink); font-size: 0.82em; line-height: 1; padding: 0.4em 0.7em 0.45em; border-radius: 2em; }
+.button.light { background: var(--sun); color: var(--ink); }
+.button:hover, .top nav .get:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+
+footer { padding: 32px var(--side) 48px; color: var(--steel); font-size: 0.95em; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; }
+footer p + p { margin: 0; }
+footer a + a { margin-left: 1.4em; }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
 
 @media (max-width: 800px) {
   .hero, .split { grid-template-columns: minmax(0, 1fr); }

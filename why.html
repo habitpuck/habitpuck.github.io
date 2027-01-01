@@ -5,9 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why HabitPuck | HabitPuck</title>
 <meta name="description" content="Track what you do, then change it. Why a small round thing may be better at that than another app.">
-<!-- Not linked from the front page yet, so search engines should not show it either. -->
-<meta name="robots" content="noindex">
-<meta name="theme-color" content="#FFC21A">
+<meta name="theme-color" content="#7D4FD9">
+<meta property="og:title" content="Why HabitPuck | HabitPuck">
+<meta property="og:description" content="Track what you do, then change it. Why a small round thing may be better at that than another app.">
+<meta property="og:url" content="https://www.habitpuck.de/why.html">
+<meta property="og:image" content="https://www.habitpuck.de/preview.png">
+<link rel="canonical" href="https://www.habitpuck.de/why.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="pages.css">
 <style>
@@ -20,7 +23,7 @@
 .pair { display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(-1 * var(--side)); }
 .pair > div { padding: clamp(36px, 5vw, 84px) var(--side); color: #fff; }
 .track { background: var(--blue); }
-.build { background: #7D4FD9; }
+.build { background: var(--green); }
 .pair h2 { margin-bottom: 0.7em; }
 .without { list-style: none; padding: 0; display: grid; gap: 0.9em; max-width: 36em; }
 @media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
@@ -28,13 +31,15 @@
 </style>
 </head>
 <body>
-<header class="top" style="--field: var(--sun)">
+<header class="top" style="--field: var(--purple); --on: #fff">
   <nav aria-label="Main">
     <a class="brand" href="./">HabitPuck</a>
     <a href="why.html" aria-current="page">Why</a>
     <a href="how.html">How</a>
     <a href="hardware.html">Hardware</a>
     <a href="contributing.html">Contributing</a>
+    <a href="about.html">About</a>
+    <a class="get" href="./#get">Get HabitPuck</a>
   </nav>
   <div class="hero">
     <div>
@@ -91,7 +96,8 @@
   </section>
 </main>
 <footer>
-  <p>HabitPuck is free software and a hobby project, not a medical product. <a href="https://github.com/habitpuck">GitHub</a></p>
+  <p>© 2027 Stephan Hochhaus. Free software under the EUPL-1.2, and a hobby project, not a medical product.</p>
+  <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
 </footer>
 <script>
 // It counts, that is all. Like the real one.

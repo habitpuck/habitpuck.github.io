@@ -5,15 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contributing | HabitPuck</title>
 <meta name="description" content="Six ways to help with HabitPuck. Most of them need no code.">
-<!-- Not linked from the front page yet, so search engines should not show it either. -->
-<meta name="robots" content="noindex">
 <meta name="theme-color" content="#08785A">
+<meta property="og:title" content="Contributing | HabitPuck">
+<meta property="og:description" content="Six ways to help with HabitPuck. Most of them need no code.">
+<meta property="og:url" content="https://www.habitpuck.de/contributing.html">
+<meta property="og:image" content="https://www.habitpuck.de/preview.png">
+<link rel="canonical" href="https://www.habitpuck.de/contributing.html">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="pages.css">
 <style>
-.jobs { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(36px, 5vw, 76px) 6vw; }
-.jobs h2 { font-size: clamp(1.15rem, 1.7vw, 1.7rem); margin-bottom: 0.6em; }
-@media (max-width: 800px) { .jobs { grid-template-columns: 1fr; } }
+.jobs { list-style: none; padding: 0; display: grid; gap: 1.5em; }
+.jobs h3 { font-size: 1.25em; margin-bottom: 0.2em; }
 </style>
 </head>
 <body>
@@ -24,6 +26,8 @@
     <a href="how.html">How</a>
     <a href="hardware.html">Hardware</a>
     <a href="contributing.html" aria-current="page">Contributing</a>
+    <a href="about.html">About</a>
+    <a class="get" href="./#get">Get HabitPuck</a>
   </nav>
   <div class="hero">
     <div>
@@ -34,49 +38,56 @@
   </div>
 </header>
 <main>
-  <ul class="jobs">
+  <section class="split">
+    <h2>You can do this today</h2>
+    <ul class="jobs">
     <li>
-      <h2>Try it and tell us what confused you</h2>
+      <h3>Check our sources</h3>
+      <p>“This study does not say that” is the most useful thing you can tell us. All of them are in the <a href="https://github.com/habitpuck/research">research repo</a>.</p>
+    </li>
+    <li>
+      <h3>Suggest a habit</h3>
+      <p>The library wants good ideas from every part of life, big and small. Above all those that have nothing to do with sport. Open an issue <a href="https://github.com/habitpuck/habitpuck">on GitHub</a>.</p>
+    </li>
+    </ul>
+  </section>
+
+  <section class="split">
+    <h2>And this once the code is out</h2>
+    <div>
+      <ul class="jobs">
+    <li>
+      <h3>Try it and tell us what confused you</h3>
       <p>The test run takes about 40 minutes. What you stumbled over is worth more than praise.</p>
-      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/docs/test-run.md">The test run</a></p>
     </li>
     <li>
-      <h2>Translate it</h2>
+      <h3>Translate it</h3>
       <p>One file per language, no code. The puck and the browser use the same one.</p>
-      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/locales/README.md">How to translate</a></p>
     </li>
     <li>
-      <h2>Suggest a habit</h2>
-      <p>The library wants good ideas from every part of life, big and small. Above all those that have nothing to do with sport.</p>
-      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/library/README.md">The library</a></p>
-    </li>
-    <li>
-      <h2>Bring a board</h2>
+      <h3>Bring a board</h3>
       <p>You have another round board and know some C++? Everything that depends on the board is in one folder.</p>
-      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/firmware/README.md">The firmware guide</a></p>
     </li>
     <li>
-      <h2>Check our sources</h2>
-      <p>“This study does not say that” is the most useful thing you can tell us.</p>
-      <p><a href="https://github.com/habitpuck/research">The research</a></p>
-    </li>
-    <li>
-      <h2>Write code</h2>
+      <h3>Write code</h3>
       <p>For anything larger than a fix, open an issue first. HabitPuck stays small on purpose.</p>
-      <p><a href="https://github.com/habitpuck/habitpuck/blob/main/CONTRIBUTING.md">Contributing to the code</a></p>
     </li>
-  </ul>
+      </ul>
+      <p class="more">It will be in the <a href="https://github.com/habitpuck/habitpuck">repo on GitHub</a>, which is still empty.</p>
+    </div>
+  </section>
 
   <section class="split">
     <h2>It stays open</h2>
     <div>
-      <p>You may use, change and even sell HabitPuck. Whoever passes on a changed version has to pass on its source as well, so nobody can take it away from the others. That is what the <a href="https://github.com/habitpuck/habitpuck/blob/main/LICENSE">EUPL-1.2</a> says.</p>
+      <p>You may use, change and even sell HabitPuck. Whoever passes on a changed version has to pass on its source as well, so nobody can take it away from the others. That is what the <a href="https://interoperable-europe.ec.europa.eu/collection/eupl/eupl-text-eupl-12">EUPL-1.2</a> says.</p>
       <p>You keep the copyright to what you contribute. The texts of the research repo are under CC BY-SA 4.0.</p>
     </div>
   </section>
 </main>
 <footer>
-  <p>HabitPuck is free software and a hobby project, not a medical product. <a href="https://github.com/habitpuck">GitHub</a></p>
+  <p>© 2027 Stephan Hochhaus. Free software under the EUPL-1.2, and a hobby project, not a medical product.</p>
+  <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
 </footer>
 </body>
 </html>
