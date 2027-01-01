@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Picking the right hardware | HabitPuck</title>
-<meta name="description" content="Three round boards, and which one fits what you want to do with HabitPuck.">
+<meta name="description" content="Four round boards, and which one fits what you want to do with HabitPuck.">
 <meta name="theme-color" content="#F2602E">
 <meta property="og:title" content="Picking the right hardware | HabitPuck">
-<meta property="og:description" content="Three round boards, and which one fits what you want to do with HabitPuck.">
+<meta property="og:description" content="Four round boards, and which one fits what you want to do with HabitPuck.">
 <meta property="og:url" content="https://www.habitpuck.de/hardware.html">
 <meta property="og:image" content="https://www.habitpuck.de/preview.png">
 <link rel="canonical" href="https://www.habitpuck.de/hardware.html">
@@ -20,9 +20,9 @@
 .choose dt { font-weight: 700; font-size: 1.15em; } .choose dd { margin: 0; max-width: 34em; }
 .choose dt, .choose dd { border-top: 3px solid var(--ink); padding: 16px 0 26px; }
 .scroll { overflow-x: auto; margin-top: 1.4em; }
-table { width: 100%; min-width: 760px; border-collapse: collapse; }
+table { width: 100%; min-width: 900px; border-collapse: collapse; }
 thead th { font-size: 1.1em; vertical-align: bottom; }
-th { text-align: left; } th, td { padding: 13px 24px 13px 0; border-bottom: 2px solid #c9d2e1; width: 25%; vertical-align: top; }
+th { text-align: left; } th, td { padding: 13px 24px 13px 0; border-bottom: 2px solid #c9d2e1; width: 20%; vertical-align: top; }
 .no { color: var(--steel); }
 ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
 @media (max-width: 800px) {
@@ -42,6 +42,7 @@ ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
     <a href="hardware.html" aria-current="page">Hardware</a>
     <a href="contributing.html">Contributing</a>
     <a href="about.html">About</a>
+    <a class="github" href="https://github.com/habitpuck/habitpuck"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.6"/><circle cx="6" cy="19" r="2.6"/><circle cx="18" cy="8" r="2.6"/><path d="M6 7.6v8.8M18 10.6c0 4-8 2.6-11.4 6"/></svg>GitHub</a>
     <a class="get" href="get-started.html">Get started</a>
   </nav>
   <div class="hero">
@@ -49,7 +50,7 @@ ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
       <h1>Which puck fits you?</h1>
       <p>HabitPuck does not come in a box. You buy a small round board with a touchscreen, plug it in once, and it becomes a puck.</p>
     </div>
-    <div class="sizes" role="img" aria-label="The three displays compared in size: 47, 45 and 37 millimetres across">
+    <div class="sizes" role="img" aria-label="The displays compared in size: 47, 45 and 37 millimetres across">
       <div class="puck" style="--mm: 47"><img src="pucks/six-things.webp" alt=""></div>
       <div class="puck" style="--mm: 44.5"><img src="pucks/six-with-a-plan.webp" alt=""></div>
       <div class="puck" style="--mm: 37"><img src="pucks/one-thing.webp" alt=""></div>
@@ -57,19 +58,19 @@ ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
   </div>
 </header>
 <main>
-  <p class="note">Please wait before you buy one. We are building for the three boards below, but none of them is supported yet. The <a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/hardware.md">list of supported hardware</a> says when that changes.</p>
+  <p class="note">Please wait before you buy one. We are building for the four boards below, but none of them is supported yet. The <a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/hardware.md">list of supported hardware</a> says when that changes.</p>
 
   <section>
     <h2>Start with what you want</h2>
     <dl class="choose">
       <dt>It goes on the fridge, or comes along</dt>
-      <dd>You need a battery, and a motion sensor if it is to count by itself. Take one of the two from <strong>Waveshare</strong>.</dd>
-      <dt>I want to hear it</dt>
-      <dd>The <strong>Waveshare LCD 1.85B</strong> has a speaker. The AMOLED 1.75 has a connector for one.</dd>
+      <dd>The <strong>M5Stack StopWatch</strong> is made for that: a finished case with a battery, a motion sensor and magnets in the back.</dd>
+      <dt>I want to feel it, or hear it</dt>
+      <dd>Only the <strong>StopWatch</strong> can vibrate. It has a speaker as well, and so does the <strong>Waveshare LCD 1.85B</strong>.</dd>
       <dt>It stays on my desk, and I like a knob</dt>
       <dd>The <strong>CrowPanel 1.46</strong> is one big knob to turn and press. It lights up instead of beeping, and it needs its cable.</dd>
       <dt>I want the best picture</dt>
-      <dd>The <strong>Waveshare AMOLED 1.75</strong> has the sharpest display, and its black is really black.</dd>
+      <dd>The <strong>StopWatch</strong> and the <strong>Waveshare AMOLED 1.75</strong> have the sharpest display, and its black is really black.</dd>
     </dl>
   </section>
 
@@ -78,19 +79,19 @@ ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
     <div class="scroll" tabindex="0" role="region" aria-label="Comparison of the boards">
       <table>
         <thead>
-          <tr><td></td><th scope="col">Waveshare AMOLED 1.75</th><th scope="col">Waveshare LCD 1.85B</th><th scope="col">Elecrow CrowPanel 1.46</th></tr>
+          <tr><td></td><th scope="col">M5Stack StopWatch</th><th scope="col">Waveshare LCD 1.85B</th><th scope="col">Elecrow CrowPanel 1.46</th><th scope="col">Waveshare AMOLED 1.75</th></tr>
         </thead>
         <tbody>
-          <tr><th scope="row">One thing, tap by tap</th><td>yes</td><td>yes</td><td>yes</td></tr>
-          <tr><th scope="row">One thing, by itself on a door</th><td>yes</td><td>yes</td><td class="no">no motion sensor</td></tr>
-          <tr><th scope="row">Six things</th><td>yes</td><td>yes, the largest fields</td><td>yes, the smallest fields</td></tr>
-          <tr><th scope="row">Reminders</th><td>light, and sound with a speaker connected</td><td>light and sound</td><td>ring of lights, no sound</td></tr>
-          <tr><th scope="row">Display</th><td>45 mm, 466 pixels</td><td>47 mm, 360 pixels</td><td>37 mm, 360 pixels</td></tr>
-          <tr><th scope="row">Power</th><td>cable or battery</td><td>cable or battery, also sold with one inside</td><td class="no">cable only</td></tr>
+          <tr><th scope="row">One thing, tap by tap</th><td>yes</td><td>yes</td><td>yes</td><td>yes</td></tr>
+          <tr><th scope="row">One thing, by itself on a door</th><td>yes, with magnets</td><td>yes</td><td class="no">no motion sensor</td><td>yes</td></tr>
+          <tr><th scope="row">Six things</th><td>yes</td><td>yes, the largest fields</td><td>yes, the smallest fields</td><td>yes</td></tr>
+          <tr><th scope="row">Reminders</th><td>light, sound and vibration</td><td>light and sound</td><td>ring of lights, no sound</td><td>light, and sound with a speaker connected</td></tr>
+          <tr><th scope="row">Display</th><td>45 mm, 466 pixels</td><td>47 mm, 360 pixels</td><td>37 mm, 360 pixels</td><td>45 mm, 466 pixels</td></tr>
+          <tr><th scope="row">Power</th><td>cable, battery inside</td><td>cable or battery, also sold with one inside</td><td class="no">cable only</td><td>cable or battery</td></tr>
         </tbody>
       </table>
     </div>
-    <p class="more">This is what the manufacturers say. None of the three can vibrate.</p>
+    <p class="more">This is what the manufacturers say. We have not tried any of them yet.</p>
   </section>
 
   <section class="split">
@@ -105,8 +106,8 @@ ul { padding-left: 1.1em; display: grid; gap: 0.4em; max-width: 34em; }
   <section class="split" id="case">
     <h2>Give it a coat</h2>
     <div>
-      <p>A bare board works, but it does not look like something you want to touch. If you have a 3D printer, or know somebody who does, you can give it a case of its own, made for its place: flat on the desk, tilted next to the bed, or with magnets in the back, so the puck sticks to the fridge.</p>
-      <p>Two things to check before you print. Not every fridge is magnetic, many with a steel front are not. And the one that goes on a door needs room for a battery, so take one of the two boards from Waveshare.</p>
+      <p>The StopWatch comes with a case. A bare board works just as well, but it does not look like something you want to touch. If you have a 3D printer, or know somebody who does, you can give it a case of its own, made for its place: flat on the desk, tilted next to the bed, or with magnets in the back, so the puck sticks to the fridge.</p>
+      <p>Two things to check before you print. Not every fridge is magnetic, many with a steel front are not. And a puck that goes on a door needs room for a battery, and a motion sensor. The CrowPanel has neither.</p>
       <p>We have no files to print yet. If you design one, <a href="https://github.com/habitpuck/habitpuck/issues">show us</a>, and it gets a place here.</p>
     </div>
   </section>
