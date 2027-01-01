@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Get started | HabitPuck</title>
+<meta name="description" content="From nothing to your first tick: run HabitPuck at home with Docker, on a Synology NAS or on Unraid, step by step.">
+<meta name="theme-color" content="#FFC21A">
+<meta property="og:title" content="Get started | HabitPuck">
+<meta property="og:description" content="From nothing to your first tick: run HabitPuck at home with Docker, on a Synology NAS or on Unraid, step by step.">
+<meta property="og:url" content="https://www.habitpuck.de/get-started.html">
+<meta property="og:image" content="https://www.habitpuck.de/preview.png">
+<link rel="canonical" href="https://www.habitpuck.de/get-started.html">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="pages.css">
+<style>
+code, pre { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+code { font-size: 0.88em; overflow-wrap: anywhere; }
+.jump { font-weight: 700; } .jump a { text-decoration-thickness: 3px; }
+.way { list-style: none; padding: 0; margin-top: 1.6em; counter-reset: way; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(24px, 3vw, 56px); }
+.way li { counter-increment: way; border-top: 8px solid var(--ink); padding-top: 0.9em; }
+.way li::before { content: counter(way); display: block; font: 700 clamp(2.6rem, 4.4vw, 4.6rem)/1 Unbounded, sans-serif; letter-spacing: -0.03em; margin-bottom: 0.25em; }
+.way p { margin-top: 0.5em; }
+.way .later { border-top-style: dashed; }
+.guide ol { padding: 0; list-style: none; counter-reset: step; max-width: 44em; }
+.guide li { counter-increment: step; position: relative; padding-left: 2.4em; }
+.guide li + li { margin-top: 1.1em; }
+.guide li::before { content: counter(step); position: absolute; left: 0; top: 0.1em; width: 1.55em; height: 1.55em; border-radius: 50%; background: var(--ink); color: #fff; font-weight: 700; line-height: 1.5; text-align: center; }
+.guide ol + p { margin-top: 1.6em; }
+.guide h2 + p { margin-top: 0.7em; }
+.code { margin: 0.8em 0; background: var(--ink); color: #fff; border-radius: 16px; overflow: hidden; display: grid; grid-template-columns: 1fr auto; align-items: center; }
+.code p { padding: 12px 24px; font-size: 0.9em; color: #B9C3D3; }
+.code pre { grid-column: 1 / -1; padding: 4px 24px 20px; line-height: 1.6; white-space: pre-wrap; }
+.line { display: block; padding-left: 1.4em; text-indent: -1.4em; }
+.line::before { content: "$ "; color: #B9C3D3; }
+.code.yaml pre { white-space: pre; overflow-x: auto; }
+.code.yaml code { overflow-wrap: normal; }
+.code pre:focus-visible { outline-color: var(--sun); outline-offset: -6px; border-radius: 16px; }
+.code button { margin-right: 12px; font: 700 0.9em/1 "Familjen Grotesk", sans-serif; color: var(--ink); background: var(--sun); border: 0; border-radius: 2em; padding: 0.55em 0.9em 0.6em; cursor: pointer; }
+.code button:hover { text-decoration: underline; }
+.code button:focus-visible { outline-color: #fff; outline-offset: 2px; }
+.screen { width: 100%; height: auto; border: clamp(5px, 0.6vw, 10px) solid var(--ink); border-radius: 20px; margin-top: 1.4em; }
+dl { display: grid; gap: 0.25em; }
+dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 34em; }
+@media (max-width: 1100px) { .way { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .way { grid-template-columns: minmax(0, 1fr); gap: 32px; } .guide li { padding-left: 0; } .guide li::before { position: static; display: block; margin-bottom: 0.4em; } }
+</style>
+</head>
+<body>
+<header class="top" style="--field: var(--sun)">
+  <nav aria-label="Main">
+    <a class="brand" href="./">HabitPuck</a>
+    <a href="why.html">Why</a>
+    <a href="how.html">How</a>
+    <a href="hardware.html">Hardware</a>
+    <a href="contributing.html">Contributing</a>
+    <a href="about.html">About</a>
+    <a class="get" href="get-started.html" aria-current="page">Get started</a>
+  </nav>
+  <div class="hero">
+    <div>
+      <h1>From zero to puck</h1>
+      <p>One small container at home, one browser, no account. If you run a NAS or a home server, you know most of this already.</p>
+      <p class="actions jump">Take me to <a href="#docker">Docker</a> <a href="#synology">Synology</a> <a href="#unraid">Unraid</a></p>
+    </div>
+    <div class="puck"><img src="pucks/hello.webp" width="466" height="466" alt="Display of a new puck: Hello, I am new, 0184, add me in the browser"></div>
+  </div>
+</header>
+<main>
+  <p class="note">Almost. The first version is not out yet, so the image cannot be downloaded today. The rest of this page is ready, and on the day it works, this note goes away. <a href="https://github.com/habitpuck/habitpuck">Watch the repo on GitHub</a>, and you will hear about it.</p>
+
+  <section>
+    <h2>The whole way</h2>
+    <ol class="way">
+      <li><h3>Buy a puck</h3><p>Or start without one: a virtual puck comes along and lives in your browser. That is also the better plan today, because none of the boards is supported yet.</p><p><a href="hardware.html">Which puck fits you?</a></p></li>
+      <li><h3>Run the container</h3><p>It is built by GitHub and comes from GitHub. It needs a computer that is always on, with a 64-bit processor: a NAS, a Raspberry Pi 4 or an old laptop.</p></li>
+      <li><h3>Set it up in the browser</h3><p>A look at the settings, a first puck, a first habit. Two minutes, and nobody asks for your email address.</p><p><a href="#open">What you will see</a></p></li>
+      <li class="later"><h3>Connect your puck</h3><p>Plug it in once, and the browser turns the board into a puck. We are working on it. What you have set up by then stays.</p></li>
+    </ol>
+  </section>
+
+  <section class="split guide" id="docker">
+    <div>
+      <h2>Docker</h2>
+      <p>For a Raspberry Pi, a server, a laptop, anything with Docker on it.</p>
+    </div>
+    <div>
+      <ol>
+        <li>Copy these three lines into a terminal.
+<div class="code"><p>Terminal</p><pre tabindex="0"><code><span class="line">mkdir habitpuck &amp;&amp; cd habitpuck</span><span class="line">curl -O https://raw.githubusercontent.com/<wbr>habitpuck/<wbr>habitpuck/<wbr>main/<wbr>compose.yaml</span><span class="line">docker compose up -d</span></code></pre></div>
+        </li>
+        <li>Open <code>http://&lt;address of that computer&gt;:8080</code>.</li>
+      </ol>
+      <p>The first line makes a folder, the second downloads one short file, the third downloads HabitPuck and starts it. After a reboot it starts by itself. If you like to know what you run, and you should, read the file first.</p>
+    </div>
+  </section>
+
+  <section class="split guide" id="synology">
+    <div>
+      <h2>Synology</h2>
+      <p>For DSM 7.2 or newer, and a model that Synology offers Container Manager for.</p>
+    </div>
+    <div>
+      <ol>
+        <li>In <b>Package Center</b>, install <b>Container Manager</b>. It also makes a shared folder called <code>docker</code>.</li>
+        <li>In <b>File Station</b>, make a folder <code>habitpuck</code> in <code>docker</code>, and in that one a folder <code>data</code>. Synology will not do that for you. It just stops if they are missing.</li>
+        <li>In <b>Container Manager</b>, go to <b>Project</b> and click <b>Create</b>. Name it <code>habitpuck</code>, choose the folder <code>docker/habitpuck</code> as path, and <b>Create docker-compose.yml</b> as source. Paste this:
+<div class="code yaml"><p>docker-compose.yml</p><pre tabindex="0"><code>services:
+  habitpuck:
+    image: ghcr.io/habitpuck/habitpuck:latest
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    volumes:
+      - /volume1/docker/habitpuck/data:/data</code></pre></div>
+          If your <code>docker</code> folder is not on volume 1, change the number.</li>
+        <li>Click through to the end. You do not need the web portal that it offers on the way.</li>
+        <li>Open <code>http://&lt;address of your NAS&gt;:8080</code>. If nothing comes up, the firewall of the NAS may be on. Then allow port 8080 under <b>Control Panel, Security, Firewall</b>.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="split guide" id="unraid">
+    <div>
+      <h2>Unraid</h2>
+      <p>Until we are listed under <b>Apps</b>, it takes one line in the terminal.</p>
+    </div>
+    <div>
+      <ol>
+        <li>Open the terminal of Unraid, at the top right, and paste this line. It adds our template to yours.
+<div class="code"><p>Terminal</p><pre tabindex="0"><code><span class="line">wget -O /boot/<wbr>config/<wbr>plugins/<wbr>dockerMan/<wbr>templates-user/<wbr>my-habitpuck.xml https://raw.githubusercontent.com/<wbr>habitpuck/<wbr>habitpuck/<wbr>main/<wbr>unraid/<wbr>habitpuck.xml</span></code></pre></div>
+        </li>
+        <li>Go to <b>Docker</b>, click <b>Add Container</b> and choose <b>habitpuck</b> as template. Everything is filled in. If port 8080 is taken on your server, enter another one.</li>
+        <li>Click <b>Apply</b> and wait until it is done.</li>
+        <li>On the <b>Docker</b> page, click the icon of HabitPuck and choose <b>WebUI</b>.</li>
+      </ol>
+      <p>You would rather type it yourself? The repository is <code>ghcr.io/habitpuck/habitpuck:latest</code>, the port is <code>8080</code>, and the path <code>/data</code> goes to <code>/mnt/user/appdata/habitpuck</code>.</p>
+    </div>
+  </section>
+
+  <section class="split guide" id="open">
+    <div>
+      <h2>And now, the browser</h2>
+      <img class="screen" src="first-setup.webp" width="1240" height="1116" alt="The first page of HabitPuck: Set up HabitPuck, with the purpose and the address for your pucks already filled in">
+    </div>
+    <div>
+      <ol>
+        <li>HabitPuck shows all its settings, filled in as far as it can. Usually <b>Save and continue</b> is all you have to do.</li>
+        <li>Click <b>Start virtual puck</b>. It slides in and says hello with a number. Your browser shows the same number, so you know who is talking. Give it a name.</li>
+        <li>Pick a habit from the library, or make one of your own.</li>
+        <li>The puck waits at the right edge. Open it and tap your habit. That was the first one.</li>
+      </ol>
+      <p>Just looking? Choose <b>Demo</b> in the settings. It comes with a puck and a made-up year, and your own habits are still there when you switch back.</p>
+    </div>
+  </section>
+
+  <section class="split">
+    <h2>Good to know</h2>
+    <dl>
+      <dt>Port 8080 is taken</dt><dd>Take another one, for example 8090. With Docker, write <code>HP_DOCKER_PORT=8090</code> into a file called <code>.env</code> next to <code>compose.yaml</code>. On Synology, change the first 8080 in <code>"8080:8080"</code>.</dd>
+      <dt>Keep it at home</dt><dd>HabitPuck has no login yet. In your home network or through a VPN that is fine. Do not open it to the internet.</dd>
+      <dt>Updates</dt><dd>With Docker, run <code>docker compose pull &amp;&amp; docker compose up -d</code> in the folder. Synology says “Update available” under <b>Image</b>, Unraid under <b>Docker</b>. Your data stays.</dd>
+      <dt>Backup</dt><dd>Everything is in the one folder you chose for the data. Copy it, and you have all of it. The settings can also export everything into one file that you can read.</dd>
+      <dt>Getting rid of it</dt><dd>Delete the container, its image and the folder. There is no account to close.</dd>
+    </dl>
+  </section>
+</main>
+<footer>
+  <p>© 2027 Stephan Hochhaus. Free software under the EUPL-1.2, and a hobby project, not a medical product.</p>
+  <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
+</footer>
+<script>
+// Without this script everything still works, only the copy buttons are missing.
+if (navigator.clipboard) for (const box of document.querySelectorAll('.code')) {
+  const lines = [...box.querySelectorAll('.line')].map((x) => x.textContent);
+  const text = lines.join('\n') || box.querySelector('code').textContent;
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.textContent = 'Copy';
+  button.setAttribute('aria-live', 'polite');
+  button.onclick = async () => {
+    await navigator.clipboard.writeText(text);
+    button.textContent = 'Copied';
+    setTimeout(() => { button.textContent = 'Copy'; }, 2000);
+  };
+  box.querySelector('p').after(button);
+}
+</script>
+</body>
+</html>

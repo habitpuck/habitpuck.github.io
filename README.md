@@ -4,7 +4,8 @@ The website of HabitPuck. Static pages, no build step, no tracking, no requests 
 
 | File | Page |
 |---|---|
-| `index.html` | everything at a glance, with a puck that leads to the other pages, and **Get HabitPuck** |
+| `index.html` | everything at a glance, with a puck that leads to the other pages |
+| `get-started.html` | from nothing to the first tick: Docker, Synology, Unraid, first setup |
 | `why.html` | why HabitPuck |
 | `how.html` | the three ways to use it, and how a habit is set up |
 | `hardware.html` | picking the right hardware |
@@ -13,6 +14,7 @@ The website of HabitPuck. Static pages, no build step, no tracking, no requests 
 
 - `pages.css`: the look of all pages. What only one page needs is in its own `<style>`
 - `pucks/`: real screens of the firmware, photographed in the virtual puck. Replace them when the screens change
+- `first-setup.webp`: the first page of the web app, on **Get started**. Take a new one when that page changes
 - `preview.png`: the picture that messengers and social networks show next to a link
 - `logo.svg`: the mark, a copy of `design/brand/logo.svg` from the main repo
 - `fonts/`: Unbounded and Familjen Grotesk, both under the SIL Open Font License. Unbounded only holds the letters we need, umlauts included
@@ -27,13 +29,14 @@ Preview it with `python3 -m http.server` in this folder. GitHub Pages publishes 
 
 Until then, no link may point into the code repo, because it is empty. Afterwards:
 
-1. `index.html`: in the section `get`, replace "coming soon" and the waiting text with the way to install it. The button at the top says "coming soon" as well.
-2. `contributing.html`: merge the two lists and link the test run, `locales/`, `library/`, `firmware/` and `CONTRIBUTING.md`.
-3. `hardware.html`: link the list of supported hardware. `how.html`: link the user guide.
+1. `get-started.html` only works after the first release, when the image can be downloaded without logging in to GitHub. Try the three lines for Docker yourself, then delete the note at the top of the page.
+2. `index.html`: remove "coming soon" from the button at the top and from the section `get`, and the sentences about waiting.
+3. `contributing.html`: merge the two lists and link the test run, `locales/`, `library/`, `firmware/` and `CONTRIBUTING.md`.
+4. `hardware.html`: link the list of supported hardware. `how.html`: link the user guide.
 
 ## What belongs here
 
-The website explains, the repos document. So there is no roadmap here, no status of boards and no manual, only links to them. Claims about habits need support in the [evidence](https://github.com/habitpuck/research/blob/main/evidence.md).
+The website explains, the repos document. So there is no roadmap here, no status of boards and no manual, only links to them. The one exception is `get-started.html`, because it has to work for somebody who has not seen the repo yet. Its commands use `compose.yaml` and `unraid/habitpuck.xml` from the code repo, so change them together. Claims about habits need support in the [evidence](https://github.com/habitpuck/research/blob/main/evidence.md).
 
 What we say about AI has to stay true. If an agent joins, leaves or does something else, change `about.html`.
 
