@@ -58,3 +58,5 @@ footer a + a { margin-left: 1.4em; }
   .hero .puck { width: min(78vw, 400px); justify-self: center; margin-bottom: -60px; }
 }
 @media (max-width: 560px) { .brand { flex-basis: 100%; } .top nav { gap: 6px 20px; } }
+/* A page of the web app */
+.screen { width: 100%; max-width: 1000px; height: auto; border: clamp(5px, 0.6vw, 10px) solid var(--ink); border-radius: 20px; margin-top: 1.4em; }

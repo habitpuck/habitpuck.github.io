@@ -39,7 +39,6 @@ code { font-size: 0.88em; overflow-wrap: anywhere; }
 .code button { margin-right: 12px; font: 700 0.9em/1 "Familjen Grotesk", sans-serif; color: var(--ink); background: var(--sun); border: 0; border-radius: 2em; padding: 0.55em 0.9em 0.6em; cursor: pointer; }
 .code button:hover { text-decoration: underline; }
 .code button:focus-visible { outline-color: #fff; outline-offset: 2px; }
-.screen { width: 100%; height: auto; border: clamp(5px, 0.6vw, 10px) solid var(--ink); border-radius: 20px; margin-top: 1.4em; }
 dl { display: grid; gap: 0.25em; }
 dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 34em; }
 @media (max-width: 1100px) { .way { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -158,7 +157,7 @@ dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 3
     <dl>
       <dt>Port 8080 is taken</dt><dd>Take another one, for example 8090. With Docker, write <code>HP_DOCKER_PORT=8090</code> into a file called <code>.env</code> next to <code>compose.yaml</code>. On Synology, change the first 8080 in <code>"8080:8080"</code>.</dd>
       <dt>Keep it at home</dt><dd>HabitPuck has no login yet. In your home network or through a VPN that is fine. Do not open it to the internet.</dd>
-      <dt>Updates</dt><dd>With Docker, run <code>docker compose pull &amp;&amp; docker compose up -d</code> in the folder. Synology says “Update available” under <b>Image</b>, Unraid under <b>Docker</b>. Your data stays.</dd>
+      <dt>Updates</dt><dd>With Docker, run <code>docker compose pull &amp;&amp; docker compose up -d</code> in the folder. Synology says “Update available” under <b>Image</b>, Unraid under <b>Docker</b>. Your data stays. An older version cannot read it any more after that, so copy the folder first if you might want to go back.</dd>
       <dt>Backup</dt><dd>Everything is in the one folder you chose for the data. Copy it, and you have all of it. The settings can also export everything into one file that you can read. Spreadsheets and programs <a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/your-data.md">get at it as well</a>.</dd>
       <dt>Getting rid of it</dt><dd>Delete the container, its image and the folder. There is no account to close.</dd>
     </dl>

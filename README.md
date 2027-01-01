@@ -15,7 +15,8 @@ The website of HabitPuck. Static pages, no build step, no tracking, no requests 
 - `pages.css`: the look of all pages. What only one page needs is in its own `<style>`
 - `pucks/`: real screens of the firmware, photographed in the virtual puck. Replace them when the screens change
 - `first-setup.webp`: the first page of the web app, on **Get started**. Take a new one when that page changes
-- `preview.png`: the picture that messengers and social networks show next to a link
+- `looking-back.webp`: the page of a habit in the demo, on **How to use it**. Take a new one when that page changes
+- `preview.png`: the picture that messengers and social networks show next to a link, 1200 × 630. It is the top of the front page, so take a new one when the headline or the fields change
 - `logo.svg`: the mark, a copy of `design/brand/logo.svg` from the main repo
 - `fonts/`: Unbounded and Familjen Grotesk, both under the SIL Open Font License. Unbounded only holds the letters we need, umlauts included
 
