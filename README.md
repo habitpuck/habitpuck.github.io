@@ -25,14 +25,11 @@ Preview it with `python3 -m http.server` in this folder. GitHub Pages publishes 
 
 **The ticks on the front page** come from the browser, which knows what you have visited (`:visited` in CSS). We store nothing and see nothing. To start over, clear the history.
 
-## Once the code is public
+## Links into the code repo
 
-Until then, no link may point into the code repo, because it is empty. Afterwards:
+The pages link to single files there: the user guide, the list of hardware, the contribution guide and some more. If a file moves, search for `habitpuck/habitpuck/blob/main/` here.
 
-1. `get-started.html` only works after the first release, when the image can be downloaded without logging in to GitHub. Try the three lines for Docker yourself, then delete the note at the top of the page.
-2. `index.html`: remove "coming soon" from the button at the top and from the section `get`, and the sentences about waiting.
-3. `contributing.html`: merge the two lists and link the test run, `locales/`, `library/`, `firmware/` and `CONTRIBUTING.md`.
-4. `hardware.html`: link the list of supported hardware. `how.html`: link the user guide.
+`get-started.html` only works as long as the image on `ghcr.io` can be downloaded without logging in. After changes there, try the three lines for Docker yourself.
 
 ## What belongs here
 

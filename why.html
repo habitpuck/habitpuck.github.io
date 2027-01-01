@@ -20,13 +20,16 @@
 .counter .when { color: #9AA6B8; font-weight: 700; }
 .counter.hit { animation: hit 0.32s ease-out; }
 @keyframes hit { from { background: var(--sun); color: var(--ink); } }
-.pair { display: grid; grid-template-columns: 1fr 1fr; margin-inline: calc(-1 * var(--side)); }
-.pair > div { padding: clamp(36px, 5vw, 84px) var(--side); color: #fff; }
+.pair { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: calc(-1 * var(--side)); }
+.pair > div { padding: clamp(36px, 5vw, 84px) clamp(20px, 3vw, 48px); color: #fff; }
+.pair > :first-child { padding-left: var(--side); }
+.pair > :last-child { padding-right: var(--side); }
 .track { background: var(--blue); }
 .build { background: var(--green); }
+.break { background: var(--pink); }
 .pair h2 { margin-bottom: 0.7em; }
 .without { list-style: none; padding: 0; display: grid; gap: 0.9em; max-width: 36em; }
-@media (max-width: 800px) { .pair { grid-template-columns: 1fr; } }
+@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } .pair > div { padding-inline: var(--side); } }
 @media (prefers-reduced-motion: reduce) { .counter.hit { animation: none; } }
 </style>
 </head>
@@ -43,13 +46,13 @@
   </nav>
   <div class="hero">
     <div>
-      <h1>Track habits. Build habits.</h1>
-      <p>HabitPuck is a small round thing that sits where your habits happen. It shows you what you really do. If you like, it also helps you change it.</p>
+      <h1>Track habits. Build them. Or break them.</h1>
+      <p>HabitPuck is a simple but powerful habit tracker: a small round thing that sits where your habits happen. One tap, and it is logged.</p>
     </div>
     <button class="puck counter" type="button">
       <span class="number">0</span>
       <span class="what">Taps on this puck</span>
-      <span class="when">today</span>
+      <span class="when" aria-hidden="true"></span>
     </button>
   </div>
 </header>
@@ -71,8 +74,13 @@
     </div>
     <div class="build">
       <h2>Build</h2>
-      <p>Once you know where you stand, add a target: daily, 1000 words, or wine at most once a week. Tie it to something you do anyway, like breakfast.</p>
+      <p>Once you know where you stand, add a target: daily, twice a week, 1000 words. Tie it to something you do anyway, like breakfast.</p>
       <p>And if you tend to forget, the puck reminds you in your own words.</p>
+    </div>
+    <div class="break">
+      <h2>Break</h2>
+      <p>Wine at most once a week, or no cigarettes at all? Set a limit and tap when it happens. The puck shows how long it has been.</p>
+      <p>It notes the tap and says nothing about it. You know already.</p>
     </div>
   </section>
 
@@ -86,13 +94,29 @@
   </section>
 
   <section class="split">
+    <h2>It plays well with others</h2>
+    <div>
+      <p>HabitPuck shows you your habits itself, but it does not insist on it. The whole log gets out at any time: as a table for your spreadsheet, or straight into a program of your own. You do not need to ask us.</p>
+      <p class="more"><a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/your-data.md">How to get at your data</a></p>
+    </div>
+  </section>
+
+  <section class="split">
     <h2>What it leaves out</h2>
     <ul class="without">
-      <li><strong>Guilt.</strong> There is no sad face. One missed day hardly matters, coming back does.</li>
+      <li><strong>Guilt.</strong> There is no sad face. A missed day is part of life and does not need to be punished.</li>
       <li><strong>Points and rankings.</strong> It is your habit, not a league.</li>
       <li><strong>Accounts and clouds.</strong> Everything stays on a computer in your home, and you can take it with you as a file.</li>
       <li><strong>Magic numbers.</strong> Habits take weeks for some and most of a year for others. Nobody can promise you 21 days.</li>
     </ul>
+  </section>
+
+  <section class="split">
+    <h2>What you can hold us to</h2>
+    <div>
+      <p>Tracking comes first, nobody gets judged, and your data is yours. We wrote that down as our mission, and every new idea has to pass it.</p>
+      <p class="more"><a href="https://github.com/habitpuck/habitpuck/blob/main/docs/what-is-habitpuck.md">Our mission</a></p>
+    </div>
   </section>
 </main>
 <footer>
@@ -100,8 +124,11 @@
   <p><a href="about.html#ai">Built with AI</a> <a href="https://github.com/habitpuck">GitHub</a></p>
 </footer>
 <script>
-// It counts, that is all. Like the real one.
+// It counts and shows the time, that is all. Like the real one.
 const puck = document.querySelector('.counter'), number = puck.querySelector('.number');
+const tell = () => { puck.querySelector('.when').textContent = new Date().toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }); };
+tell();
+setInterval(tell, 1000);
 puck.addEventListener('click', () => {
   number.textContent = Number(number.textContent) + 1;
   puck.classList.remove('hit');

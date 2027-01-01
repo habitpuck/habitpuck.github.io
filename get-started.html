@@ -67,8 +67,6 @@ dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 3
   </div>
 </header>
 <main>
-  <p class="note">Almost. The first version is not out yet, so the image cannot be downloaded today. The rest of this page is ready, and on the day it works, this note goes away. <a href="https://github.com/habitpuck/habitpuck">Watch the repo on GitHub</a>, and you will hear about it.</p>
-
   <section>
     <h2>The whole way</h2>
     <ol class="way">
@@ -91,7 +89,7 @@ dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 3
         </li>
         <li>Open <code>http://&lt;address of that computer&gt;:8080</code>.</li>
       </ol>
-      <p>The first line makes a folder, the second downloads one short file, the third downloads HabitPuck and starts it. After a reboot it starts by itself. If you like to know what you run, and you should, read the file first.</p>
+      <p>The first line makes a folder, the second downloads one short file, the third downloads HabitPuck and starts it. After a reboot it starts by itself. If you like to know what you run, and you should, <a href="https://github.com/habitpuck/habitpuck/blob/main/compose.yaml">read the file</a> first.</p>
     </div>
   </section>
 
@@ -160,7 +158,7 @@ dt { font-weight: 700; font-size: 1.15em; } dd { margin: 0 0 0.9em; max-width: 3
       <dt>Port 8080 is taken</dt><dd>Take another one, for example 8090. With Docker, write <code>HP_DOCKER_PORT=8090</code> into a file called <code>.env</code> next to <code>compose.yaml</code>. On Synology, change the first 8080 in <code>"8080:8080"</code>.</dd>
       <dt>Keep it at home</dt><dd>HabitPuck has no login yet. In your home network or through a VPN that is fine. Do not open it to the internet.</dd>
       <dt>Updates</dt><dd>With Docker, run <code>docker compose pull &amp;&amp; docker compose up -d</code> in the folder. Synology says “Update available” under <b>Image</b>, Unraid under <b>Docker</b>. Your data stays.</dd>
-      <dt>Backup</dt><dd>Everything is in the one folder you chose for the data. Copy it, and you have all of it. The settings can also export everything into one file that you can read.</dd>
+      <dt>Backup</dt><dd>Everything is in the one folder you chose for the data. Copy it, and you have all of it. The settings can also export everything into one file that you can read. Spreadsheets and programs <a href="https://github.com/habitpuck/habitpuck/blob/main/docs/user/your-data.md">get at it as well</a>.</dd>
       <dt>Getting rid of it</dt><dd>Delete the container, its image and the folder. There is no account to close.</dd>
     </dl>
   </section>

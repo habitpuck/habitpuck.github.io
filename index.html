@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HabitPuck, a small round habit tracker for your home</title>
-<meta name="description" content="One tap, and it is counted. A free and open habit tracker on a small round display. No account, no cloud, no guilt.">
+<title>HabitPuck, a simple but powerful habit tracker</title>
+<meta name="description" content="A dedicated device that shows your habits, can remind you, but is first and foremost your tracking buddy. One tap, and it is logged. Fully open, fully yours.">
 <meta name="theme-color" content="#FFC21A">
-<meta property="og:title" content="HabitPuck, a small round habit tracker for your home">
-<meta property="og:description" content="One tap, and it is counted. A free and open habit tracker on a small round display. No account, no cloud, no guilt.">
+<meta property="og:title" content="HabitPuck, a simple but powerful habit tracker">
+<meta property="og:description" content="A dedicated device that shows your habits, can remind you, but is first and foremost your tracking buddy. One tap, and it is logged. Fully open, fully yours.">
 <meta property="og:url" content="https://www.habitpuck.de/">
 <meta property="og:image" content="https://www.habitpuck.de/preview.png">
 <link rel="canonical" href="https://www.habitpuck.de/">
@@ -45,6 +45,11 @@
 .wheel a:focus-visible .field { stroke: #fff; stroke-width: 8; }
 
 main { padding: 0; gap: 0; }
+.mission { padding: clamp(56px, 7vw, 130px) var(--side); display: grid; gap: clamp(20px, 2.4vw, 40px); }
+.mission h2 { font-size: clamp(1.6rem, 3.1vw, 3.3rem); max-width: none; }
+.mission .core { font-size: clamp(1.25rem, 2vw, 2rem); line-height: 1.4; max-width: 34em; }
+.mission ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px 4vw; }
+.mission strong { display: block; font-size: 1.15em; margin-bottom: 0.25em; }
 .band-of { background: var(--field); color: var(--on, var(--ink)); padding: clamp(56px, 7vw, 130px) var(--side); display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px 6vw; align-items: center; }
 .band-of :focus-visible { outline-color: currentColor; }
 .band-of.words { align-items: start; }
@@ -60,7 +65,7 @@ main { padding: 0; gap: 0; }
 .german h2 { font-size: clamp(2.1rem, 4.35vw, 7rem); hyphens: manual; }
 .soon { display: inline-block; background: var(--sun); color: var(--ink); font: 700 max(1.05rem, 0.42em)/1 "Familjen Grotesk", sans-serif; letter-spacing: 0; padding: 0.5em 0.8em; border-radius: 2em; vertical-align: 0.35em; }
 @media (max-width: 800px) {
-  .band-of { grid-template-columns: minmax(0, 1fr); }
+  .band-of, .mission ul { grid-template-columns: minmax(0, 1fr); }
   .display { justify-self: center; margin-top: 36px; }
   .german h2 { font-size: 10vw; }
   .sizes { justify-content: center; } .three, .sizes { margin-top: 12px; }
@@ -80,9 +85,9 @@ main { padding: 0; gap: 0; }
   </nav>
   <div class="hero">
     <div>
-      <h1>Go where the puck is.</h1>
-      <p>HabitPuck is a small round habit tracker for your home. Put it where the habit happens: by the kettle, next to your book, at the door. One tap, and it is counted.</p>
-      <p class="actions"><a class="button" href="get-started.html">Get started <span>coming soon</span></a> <a href="how.html">See how it works</a></p>
+      <h1>Leave your phone. Keep your log.</h1>
+      <p>Go where the puck is: by the kettle, next to your book, at the door. Your digital log is complete, and your phone never left your pocket.</p>
+      <p class="actions"><a class="button" href="get-started.html">Get started</a> <a href="how.html">See how it works</a></p>
     </div>
     <div class="display">
   <svg class="wheel" viewBox="-13 -13 492 492" role="group" aria-label="The pages as fields of a puck">
@@ -142,6 +147,17 @@ main { padding: 0; gap: 0; }
   </div>
 </header>
 <main>
+  <section class="mission">
+    <h2>A simple but powerful habit tracker.</h2>
+    <p class="core">A dedicated device that shows your planned habits and can remind you, but is first and foremost your tracking buddy. One tap, and it is logged. Fully open, fully yours.</p>
+    <ul>
+      <li><strong>Track, build or break.</strong> It starts with knowing how often. Then you set a target, if you want one.</li>
+      <li><strong>No verdict.</strong> Missed days are part of life. You get an honest overview, not a punishment.</li>
+      <li><strong>Plays well with others.</strong> Your data gets out at any time, into any program you like.</li>
+    </ul>
+    <p><a href="https://github.com/habitpuck/habitpuck/blob/main/docs/what-is-habitpuck.md">Our mission</a></p>
+  </section>
+
   <section class="band-of" style="--field: var(--blue); --on: #fff">
     <div>
       <h2>One thing. Six things. Or six with a target.</h2>
@@ -149,7 +165,7 @@ main { padding: 0; gap: 0; }
       <p><a href="how.html">How to use it</a></p>
     </div>
     <div class="three">
-      <div class="puck"><img src="pucks/one-thing.webp" width="466" height="466" alt="Display with a large 7: swear jar, today"></div>
+      <div class="puck"><img src="pucks/one-thing.webp" width="466" height="466" alt="Display with a large 7: swear jar, 15:46"></div>
       <div class="puck"><img src="pucks/six-things.webp" width="466" height="466" alt="Six habits in a circle, two of them done"></div>
       <div class="puck"><img src="pucks/reminder.webp" width="466" height="466" alt="Reminder on the display: 1000 words yet?"></div>
     </div>
@@ -158,7 +174,8 @@ main { padding: 0; gap: 0; }
   <section class="band-of words" style="--field: var(--purple); --on: #fff">
     <h2>Your phone has a thousand jobs. The puck has one.</h2>
     <div>
-      <p>It shows you what you really do. If you like, it also helps you change it. Without an account, a cloud, points or a sad face when you miss a day.</p>
+      <p>Picking up the phone to note a glass of water is how ten minutes disappear. The puck has no feed, no messages and no account. It counts, and then it goes dark.</p>
+      <p>You miss out on nothing. Every tap ends up in a log on your own computer at home, with a calendar, targets and reminders if you want them, and an export for everything else.</p>
       <p><a href="why.html">Why HabitPuck</a></p>
     </div>
   </section>
@@ -194,11 +211,11 @@ main { padding: 0; gap: 0; }
   </section>
 
   <section class="band-of words" id="get" style="--field: var(--ink); --on: #fff">
-    <h2>Get HabitPuck <span class="soon">coming soon</span></h2>
+    <h2>Get HabitPuck</h2>
     <div>
-      <p>It will be a free download for a small computer at home that is always on: with Docker, on a Synology NAS or on Unraid. There is no shop, no waiting list and no newsletter.</p>
-      <p>We are finishing the first version. Choose <strong>Watch</strong> on GitHub, and it tells you when there is something to get. You are missing a date? We are Germans. If we name one, we have to keep it.</p>
-      <p class="actions"><a class="button light" href="get-started.html">See how to get started</a> <a href="https://github.com/habitpuck/habitpuck">Watch the repo on GitHub</a></p>
+      <p>It is a free download for a small computer at home that is always on: with Docker, on a Synology NAS or on Unraid. No shop, no account and no newsletter.</p>
+      <p>This is the first version, and it says so. The web app and the virtual puck work, the firmware for real boards is next. The code, the plans and everything we do not know yet are on GitHub.</p>
+      <p class="actions"><a class="button light" href="get-started.html">Get started</a> <a href="https://github.com/habitpuck/habitpuck">The code on GitHub</a></p>
     </div>
   </section>
 </main>
