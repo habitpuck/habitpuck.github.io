@@ -36,6 +36,8 @@ The pages link to single files there: the user guide, the list of hardware, the 
 
 The website explains, the repos document. So there is no roadmap here, no status of boards and no manual, only links to them. The one exception is `get-started.html`, because it has to work for somebody who has not seen the repo yet. Its commands use `compose.yaml` and `unraid/habitpuck.xml` from the code repo, so change them together. Claims about habits need support in the [evidence](https://github.com/habitpuck/research/blob/main/evidence.md).
 
+Rules for everybody who changes something here, people and agents alike: [AGENTS.md](AGENTS.md).
+
 What we say about AI has to stay true. If an agent joins, leaves or does something else, change `about.html`.
 
 ## Custom domain

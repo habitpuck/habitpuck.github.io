@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Why HabitPuck | HabitPuck</title>
-<meta name="description" content="Track what you do, then change it. Why a small round thing may be better at that than another app.">
+<meta name="description" content="Discover your habits, and adapt them. Why a small round thing may be better at tracking than another app.">
 <meta name="theme-color" content="#7D4FD9">
 <meta property="og:title" content="Why HabitPuck | HabitPuck">
-<meta property="og:description" content="Track what you do, then change it. Why a small round thing may be better at that than another app.">
+<meta property="og:description" content="Discover your habits, and adapt them. Why a small round thing may be better at tracking than another app.">
 <meta property="og:url" content="https://www.habitpuck.de/why.html">
 <meta property="og:image" content="https://www.habitpuck.de/preview.png">
 <link rel="canonical" href="https://www.habitpuck.de/why.html">
@@ -22,14 +22,15 @@
 @keyframes hit { from { background: var(--sun); color: var(--ink); } }
 .pair { display: grid; grid-template-columns: repeat(3, 1fr); margin-inline: calc(-1 * var(--side)); }
 .pair > div { padding: clamp(36px, 5vw, 84px) clamp(20px, 3vw, 48px); color: #fff; }
-.pair > :first-child { padding-left: var(--side); }
-.pair > :last-child { padding-right: var(--side); }
-.track { background: var(--blue); }
-.build { background: var(--green); }
-.break { background: var(--pink); }
+.pair > .track { grid-column: 1 / -1; background: var(--blue); padding-inline: var(--side); }
+.pair > .review { background: var(--orange); color: var(--ink); padding-left: var(--side); }
+.pair > .build { background: var(--green); }
+.pair > .break { background: var(--pink); padding-right: var(--side); }
+.pair .track h2 { font-size: clamp(2.2rem, 5vw, 4.4rem); margin-bottom: 0.4em; }
+.track p { font-size: 1.25em; max-width: 34em; }
 .pair h2 { margin-bottom: 0.7em; }
 .without { list-style: none; padding: 0; display: grid; gap: 0.9em; max-width: 36em; }
-@media (max-width: 900px) { .pair { grid-template-columns: 1fr; } .pair > div { padding-inline: var(--side); } }
+@media (max-width: 900px) { .pair { grid-template-columns: minmax(0, 1fr); } .pair > div.review, .pair > div.build, .pair > div.break { padding-inline: var(--side); } }
 @media (prefers-reduced-motion: reduce) { .counter.hit { animation: none; } }
 </style>
 </head>
@@ -47,7 +48,7 @@
   </nav>
   <div class="hero">
     <div>
-      <h1>Track habits. Build them. Or break them.</h1>
+      <h1>Discover your habits. Then adapt them.</h1>
       <p>HabitPuck is a simple but powerful habit tracker: a small round thing that sits where your habits happen. One tap, and it is logged.</p>
     </div>
     <button class="puck counter" type="button">
@@ -71,7 +72,12 @@
     <div class="track">
       <h2>Track</h2>
       <p>How often do you swear? How many coffees is it really? How often does the fridge door open?</p>
-      <p>No goal, no verdict. Just a number you did not know before.</p>
+      <p>One tap, no goal, no verdict. Just a number you did not know before. That alone is a good reason to have a puck.</p>
+    </div>
+    <div class="review">
+      <h2>Review</h2>
+      <p>After a few weeks the browser shows you a pattern: which days, which months, and how much of a habit it is, from 0 to 100%.</p>
+      <p>What it means is for you to say. HabitPuck does not explain you to yourself.</p>
     </div>
     <div class="build">
       <h2>Build</h2>
